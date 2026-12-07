@@ -28,7 +28,33 @@
    "pago": "Mensual vencido",
    "contacto": "jorge.jimenezo@imss.gob.mx",
    "paso": "Entrar en propuesta conjunta con una arrendadora (unidades S3/S5/S8/S12 + carrocero + carta de respaldo LDR). Revisar anexo técnico para specs y plazo de entrega.",
-   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/ed9b42a17d1341e4b9821e970c179d61/procedimiento"
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/ed9b42a17d1341e4b9821e970c179d61/procedimiento",
+   "mix": [
+    {
+     "t": "3.5 t",
+     "min": 50,
+     "max": 68,
+     "det": "Caja seca 25–30 · Sanitaria 10–15 · Refrigerada 15–23"
+    },
+    {
+     "t": "5 t",
+     "min": 56,
+     "max": 78,
+     "det": "Sanitaria 20–25 · Caja seca 20–30 · Refrigerada 15–19 · Redilas 1–4"
+    },
+    {
+     "t": "8 t",
+     "min": 14,
+     "max": 20,
+     "det": "Caja seca 9–11 · Refrigerada 1 · Sanitaria 1–2 · Cisterna 3–6"
+    },
+    {
+     "t": "10–12 t",
+     "min": 20,
+     "max": 24,
+     "det": "Chasis cabina"
+    }
+   ]
   },
   {
    "viab": "Media",
