@@ -1,0 +1,493 @@
+{
+ "actualizado": "2026-12-07T15:40",
+ "fuente": "ComprasMX · sitio público",
+ "revisados": 1115,
+ "directas": [
+  {
+   "viab": "Alta",
+   "num": "LA-50-GYR-050GYR019-N-434-2026",
+   "uuid": "ed9b42a17d1341e4b9821e970c179d61",
+   "dep": "IMSS",
+   "estado": "Ciudad de México",
+   "tipo": "Licitación pública · Arrendamiento 2027–2030",
+   "titulo": "Arrendamiento de chasis cabina con carrocería",
+   "req": [
+    "P3 Chasis cabina 3.5 t: caja seca 25–30, sanitaria 10–15, refrigerada 15–23",
+    "P4 Chasis cabina 5 t: sanitaria 20–25, seca 20–30, refrigerada 15–19, redilas 1–4",
+    "P5 Chasis cabina 8 t: seca 9–11, refrigerada 1, sanitaria 1–2, cisterna 3–6",
+    "P6 Chasis cabina 10–12 t: 20–24",
+    "No aplica: P1–P2 pick-up 4x4 con camper"
+   ],
+   "modelos": "S3 · S5 · S8 · S12",
+   "apertura": "2026-12-09T11:00",
+   "junta": "2026-11-27T11:00",
+   "fallo": "2026-12-18T17:00",
+   "inicio": "2027-01-12",
+   "eval": "Puntos y porcentajes",
+   "conjunta": true,
+   "pago": "Mensual vencido",
+   "contacto": "jorge.jimenezo@imss.gob.mx",
+   "paso": "Entrar en propuesta conjunta con una arrendadora (unidades S3/S5/S8/S12 + carrocero + carta de respaldo LDR). Revisar anexo técnico para specs y plazo de entrega.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/ed9b42a17d1341e4b9821e970c179d61/procedimiento"
+  },
+  {
+   "viab": "Media",
+   "num": "LA-91-Z69-932079957-N-75-2026",
+   "uuid": "bafda3253c2747898971d6817cbd9749",
+   "dep": "Sría. de Administración Zacatecas",
+   "estado": "Zacatecas",
+   "tipo": "Licitación pública · Compra",
+   "titulo": "Adquisición de una grúa",
+   "req": [
+    "1 grúa para el Secretariado Ejecutivo del Sistema Estatal de Seguridad Pública",
+    "Especificaciones solo en el anexo técnico"
+   ],
+   "modelos": "S8 · S12 + equipo de grúa",
+   "apertura": "2026-12-14T13:00",
+   "junta": "2026-12-04T13:00",
+   "fallo": "2026-12-16T13:00",
+   "inicio": "2026-12-28",
+   "eval": "Puntos y porcentajes",
+   "conjunta": false,
+   "pago": "Una exhibición contra entrega",
+   "contacto": "enrique.hernandez@hotmail.com",
+   "paso": "Descargar anexo técnico: si es grúa sobre chasis de 5–8 t, cotizar S8/S12 con carrocero.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/bafda3253c2747898971d6817cbd9749/procedimiento"
+  },
+  {
+   "viab": "Media",
+   "num": "LA-62-002-803003988-N-6-2026",
+   "uuid": "18368c986fb1412a9576bf04d078101f",
+   "dep": "OOMSAPAS La Paz",
+   "estado": "Baja California Sur",
+   "tipo": "Licitación pública · Compra",
+   "titulo": "Equipo hidroneumático de desazolve sobre chasis",
+   "req": [
+    "1 equipo hidroneumático (alta presión + succión) montado sobre chasis de camión"
+   ],
+   "modelos": "S12 + equipo hidroneumático",
+   "apertura": "2026-12-14T12:00",
+   "junta": "2026-12-09T12:00",
+   "fallo": "2026-12-17T12:00",
+   "inicio": "2026-12-21",
+   "eval": "Binario",
+   "conjunta": false,
+   "pago": "",
+   "contacto": "adquisiciones@sapalapaz.gob.mx",
+   "paso": "Entrar con el fabricante del equipo sobre S12. En la junta preguntar GVW mínimo del chasis.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/18368c986fb1412a9576bf04d078101f/procedimiento"
+  },
+  {
+   "viab": "Media",
+   "num": "LA-60-N67-901042986-N-7-2026",
+   "uuid": "087bdb80d658495eace5b76d15fd6af9",
+   "dep": "UTNA",
+   "estado": "Aguascalientes",
+   "tipo": "Licitación pública · Compra",
+   "titulo": "Camioneta con estaquitas (partida 3)",
+   "req": [
+    "1 camioneta con estaquitas, referencia NP300 chasis gasolina, carga 1,226 kg “o superior”",
+    "No aplica: Urvan, X-Trail, llantas, cómputo"
+   ],
+   "modelos": "S3 con estacas",
+   "apertura": "2026-12-17T11:00",
+   "junta": "2026-12-08T11:00",
+   "fallo": "2026-12-29T11:00",
+   "inicio": "2026-12-31",
+   "eval": "Binario",
+   "conjunta": false,
+   "pago": "17 días hábiles tras entrega",
+   "contacto": "aketzalli.ramirez@utna.edu.mx",
+   "paso": "En la junta preguntar si aceptan diésel y chasis de mayor capacidad.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/087bdb80d658495eace5b76d15fd6af9/procedimiento"
+  },
+  {
+   "viab": "Media",
+   "num": "LA-40-100-040100992-N-44-2026",
+   "uuid": "1d5761ccd9214862802f36995eb1f9f8",
+   "dep": "INEGI",
+   "estado": "Aguascalientes",
+   "tipo": "Licitación pública · Compra",
+   "titulo": "Camiones de pasajeros 31 y 41 plazas",
+   "req": [
+    "2 camiones de pasajeros de 31 plazas",
+    "1 camión de pasajeros de 41 plazas"
+   ],
+   "modelos": "Solo si hay unidad de pasajeros homologada",
+   "apertura": "2026-12-15T10:00",
+   "junta": "2026-12-07T10:00",
+   "fallo": "2026-12-21T14:00",
+   "inicio": "2026-12-31",
+   "eval": "Puntos y porcentajes",
+   "conjunta": true,
+   "pago": "",
+   "contacto": "hector.rodriguez@inegi.org.mx",
+   "paso": "Confirmar con producto si hay unidad de pasajeros que cumpla antes de bajar bases.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/1d5761ccd9214862802f36995eb1f9f8/procedimiento"
+  },
+  {
+   "viab": "Baja",
+   "num": "LA-16-B00-016B00013-N-91-2026",
+   "uuid": "f4fd105aea11463490ba28a4ebd319d0",
+   "dep": "CONAGUA – Aguas del Valle de México",
+   "estado": "Ciudad de México",
+   "tipo": "Licitación pública · Compra",
+   "titulo": "2 equipos Vactor para control de inundaciones",
+   "req": [
+    "2 equipos Vactor (aspiradora para drenaje), specs en anexo A-DOS"
+   ],
+   "modelos": "Normalmente chasis pesado",
+   "apertura": "2026-12-08T10:00",
+   "junta": "2026-11-25T09:00",
+   "fallo": "2026-12-10T12:00",
+   "inicio": "2026-12-18",
+   "eval": "Binario",
+   "conjunta": true,
+   "pago": "Con anticipo",
+   "contacto": "cesar.fragoso@conagua.gob.mx",
+   "paso": "Solo si el A-DOS acepta S12 y el carrocero ya tiene la propuesta armada.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/f4fd105aea11463490ba28a4ebd319d0/procedimiento"
+  },
+  {
+   "viab": "Baja",
+   "num": "IA-89-Y39-930001969-N-41-2026",
+   "uuid": "01553f51a59241e8b8eb8693fbe6c36f",
+   "dep": "Sría. de Gobierno Veracruz",
+   "estado": "Veracruz",
+   "tipo": "Invitación a 3 · Compra",
+   "titulo": "Vehículos para Comisión Estatal de Búsqueda",
+   "req": [
+    "Especificaciones solo en anexos"
+   ],
+   "modelos": "Probable 4x4",
+   "apertura": "2026-12-08T10:00",
+   "junta": null,
+   "fallo": "2026-12-09T10:00",
+   "inicio": "2026-12-10",
+   "eval": "Binario",
+   "conjunta": true,
+   "pago": "",
+   "contacto": "hsotov@veracruz.gob.mx",
+   "paso": "No da tiempo.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/01553f51a59241e8b8eb8693fbe6c36f/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "IA-60-N51-901004997-N-13-2026",
+   "uuid": "f3e4677ccc13458c9d05ac13ab14f739",
+   "dep": "Gob. Aguascalientes",
+   "estado": "",
+   "tipo": "",
+   "titulo": "2 Jeep Wrangler 4x4",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-08T10:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/f3e4677ccc13458c9d05ac13ab14f739/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "IA-75-T35-916039984-N-19-2026",
+   "uuid": "388ade7361224f8dbf6c8fdcee3ccc43",
+   "dep": "Michoacán",
+   "estado": "",
+   "tipo": "",
+   "titulo": "6 pick-up compactas 1.3 L",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-17T11:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/388ade7361224f8dbf6c8fdcee3ccc43/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "LA-67-030-908052996-N-39-2026",
+   "uuid": "3bbe2c256b4945cfac5e14a9d29a242a",
+   "dep": "Chihuahua",
+   "estado": "",
+   "tipo": "",
+   "titulo": "52 pick-up patrulla",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-15T15:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/3bbe2c256b4945cfac5e14a9d29a242a/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "LA-67-030-908052996-N-38-2026",
+   "uuid": "d18173207441433db97776a371922f39",
+   "dep": "Chihuahua",
+   "estado": "",
+   "tipo": "",
+   "titulo": "7 pick-up encubiertos",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-15T13:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/d18173207441433db97776a371922f39/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "IA-81-019-922010998-N-27-2026",
+   "uuid": "592e4ddfe92449e59cb7b34a6ce1ad9d",
+   "dep": "SESA Querétaro",
+   "estado": "",
+   "tipo": "",
+   "titulo": "1 sedán",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-09T15:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/592e4ddfe92449e59cb7b34a6ce1ad9d/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "IA-91-Z69-932079957-N-74-2026",
+   "uuid": "8d38b65c4eec4ae8be32b39c64cd1fe3",
+   "dep": "Zacatecas",
+   "estado": "",
+   "tipo": "",
+   "titulo": "1 sedán",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-10T14:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/8d38b65c4eec4ae8be32b39c64cd1fe3/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "LA-72-060-913066991-N-11-2026",
+   "uuid": "9c5fe31cdcc44a4b916e6d65aec2eb80",
+   "dep": "UTec Tulancingo",
+   "estado": "",
+   "tipo": "",
+   "titulo": "SUV, sedán y pantallas",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-23T11:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/9c5fe31cdcc44a4b916e6d65aec2eb80/procedimiento"
+  },
+  {
+   "viab": "Descartar",
+   "num": "LA-08-A1I-008A1I001-N-79-2026",
+   "uuid": "5c46ab3cf072488d801444a701e3293b",
+   "dep": "U. Chapingo",
+   "estado": "",
+   "tipo": "",
+   "titulo": "Autobús 13–14 m",
+   "req": [],
+   "modelos": "Fuera de línea S3–S12",
+   "apertura": "2026-12-14T11:00",
+   "paso": "No compatible con la línea.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/5c46ab3cf072488d801444a701e3293b/procedimiento"
+  }
+ ],
+ "servicios": [
+  {
+   "num": "LA-50-GYR-050GYR001-N-3-2027",
+   "uuid": "6980408b6bf8473ea1aa0c3962a53e6a",
+   "titulo": "Agua en pipa",
+   "dep": "IMSS",
+   "estado": "Guerrero",
+   "apertura": "2026-12-09T09:00",
+   "vender": "Pipas S8/S12 con tanque",
+   "licitantes": [
+    "Nadie manifestó interés (solo consultó TAQ Sistemas Médicos)"
+   ],
+   "nota": "Probable desierta: ubicar al proveedor actual.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/6980408b6bf8473ea1aa0c3962a53e6a/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR023-N-9-2027",
+   "uuid": "d89658d0bf4442d89dc920ca73c7a7d8",
+   "titulo": "Agua en pipas",
+   "dep": "IMSS",
+   "estado": "San Luis Potosí",
+   "apertura": "2026-12-10T10:00",
+   "vender": "Pipas S8/S12 con tanque",
+   "licitantes": [
+    "2 personas físicas registradas (1 manifestó interés) — nombres en la hoja",
+    "TAQ Sistemas Médicos SA de CV (solo consultó)"
+   ],
+   "nota": null,
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/d89658d0bf4442d89dc920ca73c7a7d8/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR178-N-2-2027",
+   "uuid": "909b2be7b1aa4d368a3e60bec4cbc685",
+   "titulo": "Agua potable en pipas",
+   "dep": "IMSS",
+   "estado": "Ciudad de México",
+   "apertura": "2026-12-11T12:00",
+   "vender": "Pipas S8/S12 con tanque",
+   "licitantes": [
+    "Servicio Guillen Mex SA de CV (manifestó interés)",
+    "TAQ Sistemas Médicos SA de CV (solo consultó)"
+   ],
+   "nota": "Prospecto #1: único interesado.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/909b2be7b1aa4d368a3e60bec4cbc685/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR028-N-14-2027",
+   "uuid": "1f713d5f36ec49bca866b142a6c1b659",
+   "titulo": "Agua potable en pipas (2 partidas)",
+   "dep": "IMSS",
+   "estado": "Estado de México",
+   "apertura": "2026-12-14T13:00",
+   "vender": "Pipas S8/S12 con tanque",
+   "licitantes": [],
+   "nota": "Acta de junta pendiente de descargar.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/1f713d5f36ec49bca866b142a6c1b659/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR032-N-4-2027",
+   "uuid": "59600e6c69d940be8675d9c7da473f82",
+   "titulo": "Agua transportada en pipas",
+   "dep": "IMSS",
+   "estado": "Aguascalientes",
+   "apertura": "2026-12-18T10:00",
+   "vender": "Pipas S8/S12 con tanque",
+   "licitantes": [],
+   "nota": "Junta 08/12: acta aún no publicada.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/59600e6c69d940be8675d9c7da473f82/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR033-N-145-2026",
+   "uuid": "d1ed35c7fd344cf2a806b242968e0fba",
+   "titulo": "Recolección de basura 2027",
+   "dep": "IMSS",
+   "estado": "Michoacán",
+   "apertura": "2026-12-11T10:00",
+   "vender": "S12 Compactadora",
+   "licitantes": [],
+   "nota": "Acta de junta pendiente de descargar.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/d1ed35c7fd344cf2a806b242968e0fba/procedimiento"
+  },
+  {
+   "num": "LA-11-B00-011B00001-N-4983-2026",
+   "uuid": "d198fb25b2174351a5d3d02a2087ed9c",
+   "titulo": "Recolección y traslado de RSU",
+   "dep": "IPN",
+   "estado": "Ciudad de México",
+   "apertura": "2026-12-11T10:00",
+   "vender": "S12 Compactadora",
+   "licitantes": [],
+   "nota": "Actas de junta y cierre pendientes de descargar.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/d198fb25b2174351a5d3d02a2087ed9c/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR007-N-2-2027",
+   "uuid": "a469b14a4fa244b8a79f0befa01ceaf6",
+   "titulo": "Recolección de residuos RSU y RME",
+   "dep": "IMSS",
+   "estado": "Morelos",
+   "apertura": "2026-12-18T09:00",
+   "vender": "S12 Compactadora",
+   "licitantes": [],
+   "nota": "Acta aún no publicada.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/a469b14a4fa244b8a79f0befa01ceaf6/procedimiento"
+  },
+  {
+   "num": "LA-13-KDN-013KDN001-N-401-2026",
+   "uuid": "5937681743dd42db81c1eac6932dd584",
+   "titulo": "Recolección y compactación de residuos",
+   "dep": "AICM",
+   "estado": "Ciudad de México",
+   "apertura": "2026-12-18T09:00",
+   "vender": "S12 Compactadora",
+   "licitantes": [],
+   "nota": "Constancia de visita pendiente de descargar.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/5937681743dd42db81c1eac6932dd584/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR013-N-37-2027",
+   "uuid": "c32dae12eb144890af2a6ad00610947e",
+   "titulo": "Logística y última milla de bienes terapéuticos",
+   "dep": "IMSS",
+   "estado": "Oaxaca",
+   "apertura": "2026-12-16T10:00",
+   "vender": "S3/S5 caja seca o refrigerada",
+   "licitantes": [],
+   "nota": "Acta aún no publicada.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/c32dae12eb144890af2a6ad00610947e/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR016-N-18-2027",
+   "uuid": "0351e991bced482c9fc27947056d6f17",
+   "titulo": "Transporte de bienes de consumo",
+   "dep": "IMSS",
+   "estado": "Ciudad de México",
+   "apertura": "2026-12-18T10:00",
+   "vender": "S5/S8 caja seca",
+   "licitantes": [],
+   "nota": "Acta aún no publicada.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/0351e991bced482c9fc27947056d6f17/procedimiento"
+  },
+  {
+   "num": "LA-50-GYR-050GYR027-N-14-2027",
+   "uuid": "b83c45ccfcb74c2180f559bdf3d486f7",
+   "titulo": "Logística y distribución",
+   "dep": "IMSS",
+   "estado": "Guanajuato",
+   "apertura": "2026-12-18T12:00",
+   "vender": "S3/S5/S8 caja seca o refrigerada",
+   "licitantes": [],
+   "nota": "Acta aún no publicada.",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/b83c45ccfcb74c2180f559bdf3d486f7/procedimiento"
+  }
+ ],
+ "porsalir": [
+  {
+   "num": "PC-2026-00002354",
+   "titulo": "Agua potable en carros cisterna",
+   "dep": "IMSS",
+   "cierre": "2026-12-11T23:59",
+   "vender": "Pipas S8/S12"
+  },
+  {
+   "num": "PC-2026-00002333",
+   "titulo": "Logística y distribución de última milla de bienes terapéuticos",
+   "dep": "IMSS",
+   "cierre": "2026-12-10T08:00",
+   "vender": "S3/S5 con caja"
+  },
+  {
+   "num": "PC-2026-00002305",
+   "titulo": "Traslado y entrega de bienes de consumo e inversión 2027",
+   "dep": "IMSS",
+   "cierre": "2026-12-09T18:00",
+   "vender": "S5/S8 caja seca"
+  }
+ ],
+ "posventa": [
+  {
+   "num": "LA-49-830-049000975-N-20-2027",
+   "uuid": "224f8e58cd9a4adc956800688124c23e",
+   "titulo": "Mantenimiento del parque vehicular",
+   "dep": "FGR",
+   "estado": "Ciudad de México",
+   "apertura": "2026-12-16T10:30",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/224f8e58cd9a4adc956800688124c23e/procedimiento"
+  },
+  {
+   "num": "LA-16-B00-016B00005-N-1-2027",
+   "uuid": "2fffecd62a7848abb70c058bf84e8c69",
+   "titulo": "Mantenimiento de vehículos",
+   "dep": "CONAGUA (Lerma Santiago Pacífico)",
+   "estado": "Jalisco",
+   "apertura": "2026-12-17T10:00",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/2fffecd62a7848abb70c058bf84e8c69/procedimiento"
+  },
+  {
+   "num": "LA-07-HZI-007HZI999-N-15-2027",
+   "uuid": "fc19dc0532934ed6bde9cdd409d3063b",
+   "titulo": "Mantenimiento de vehículos oficiales",
+   "dep": "AIFA",
+   "estado": "Estado de México",
+   "apertura": "2026-12-08T09:00",
+   "url": "https://comprasmx.buengobierno.gob.mx/sitiopublico/#/sitiopublico/detalle/fc19dc0532934ed6bde9cdd409d3063b/procedimiento"
+  }
+ ]
+}

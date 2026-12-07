@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="../_acceso.js" data-area="interno"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#001A4D">
+<title>Radar de Licitaciones · Foton OS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#F5F5F7;--card:#fff;--card2:#FAFAFC;--ink:#1D1D1F;--ink2:#424245;--sec:#6E6E73;--ter:#86868B;--sep:rgba(0,0,0,.08);--fill:rgba(118,118,128,.12);
+  --accent:#1363D6;--accentBg:rgba(10,100,216,.09);--green:#1B8A3D;--greenBg:rgba(52,199,89,.14);--orange:#C25E00;--orangeBg:rgba(255,149,0,.15);
+  --red:#D70015;--redBg:rgba(255,59,48,.12);--purple:#8944AB;--purpleBg:rgba(175,82,222,.13);--gray:#6E6E73;--grayBg:rgba(118,118,128,.12);
+  --navy:#001A4D;--navy2:#0A2F6E;--cyan:#4FB3FF;--shadow:0 1px 1px rgba(0,0,0,.02),0 6px 24px rgba(0,0,0,.05);--shadowH:0 2px 4px rgba(0,0,0,.03),0 14px 40px rgba(0,0,0,.1);
+  --f:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--fd:"Archivo","Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--r:20px;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--card:#1C1C1E;--card2:#232326;--ink:#F5F5F7;--ink2:#D1D1D6;--sec:#98989D;--ter:#6E6E73;--sep:rgba(255,255,255,.1);--fill:rgba(118,118,128,.24);
+  --accent:#3B8EF5;--accentBg:rgba(59,142,245,.16);--green:#32D74B;--greenBg:rgba(50,215,75,.15);--orange:#FF9F0A;--orangeBg:rgba(255,159,10,.16);--red:#FF453A;--redBg:rgba(255,69,58,.16);--purple:#BF5AF2;--purpleBg:rgba(191,90,242,.16);--grayBg:rgba(118,118,128,.2)}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit}
+.hero{background:radial-gradient(900px 420px at 85% -20%,rgba(79,179,255,.28),transparent 60%),radial-gradient(700px 380px at 0% 120%,rgba(19,99,214,.45),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='96' viewBox='0 0 72 96'%3E%3Cpath d='M0 0 L36 48 L72 0 M0 48 L36 96 L72 48' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E"),linear-gradient(160deg,#001236,#001A4D 45%,#0A2F6E);background-size:auto,auto,72px 96px,auto;color:#fff;padding:22px 20px 84px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:24px}
+.brand small{font:700 11px var(--f);letter-spacing:.2em;color:var(--cyan)}
+.live{display:flex;align-items:center;gap:8px;font:600 12px var(--f);color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 12px;border-radius:999px;backdrop-filter:blur(12px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#32D74B;box-shadow:0 0 0 0 rgba(50,215,75,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(50,215,75,.6)}70%{box-shadow:0 0 0 10px rgba(50,215,75,0)}100%{box-shadow:0 0 0 0 rgba(50,215,75,0)}}
+h1{font:800 clamp(28px,4.4vw,44px)/1.05 var(--fd);letter-spacing:-.03em;margin:26px 0 6px}
+.sub{color:rgba(255,255,255,.72);max-width:640px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-58px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi b{display:block;font:800 30px/1.05 var(--fd);letter-spacing:-.02em}
+.kpi span{color:var(--sec);font-size:13px}
+.kpi.hot b{color:var(--red)}
+.kpi .cd{font:600 15px var(--mono);color:var(--accent);display:block;margin-top:4px}
+.agenda{margin:18px 0 6px;display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.ev{flex:0 0 auto;min-width:210px;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);border-left:4px solid var(--gray);cursor:pointer}
+.ev:hover{box-shadow:var(--shadowH)}
+.ev .w{font:700 12px var(--f);text-transform:uppercase;letter-spacing:.06em;color:var(--sec)}
+.ev .t{font-weight:600;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .c{font:600 12px var(--mono)}
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);padding:12px 0;margin-top:8px}
+.seg{display:inline-flex;background:var(--fill);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.seg button i{font-style:normal;font:600 11px var(--mono);background:var(--fill);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--sec)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.bar input[type=search],.bar select{border:1px solid var(--sep);background:var(--card);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink);min-width:0}
+.bar input[type=search]{flex:1 1 260px}
+.chip{border:1px solid var(--sep);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sec)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin:12px 0 40px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadowH);transform:translateY(-1px)}
+.card.past{opacity:.55}
+.card .u{height:4px}
+.card .b{padding:16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font:700 11px var(--f);text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:999px}
+.p-Alta{background:var(--greenBg);color:var(--green)}.p-Media{background:var(--orangeBg);color:var(--orange)}.p-Baja{background:var(--redBg);color:var(--red)}.p-Descartar{background:var(--grayBg);color:var(--gray)}
+.p-info{background:var(--accentBg);color:var(--accent)}.p-purple{background:var(--purpleBg);color:var(--purple)}
+.card h3{font:700 18px/1.2 var(--fd);letter-spacing:-.01em;margin:0}
+.meta{color:var(--sec);font-size:13px}
+.num{font:500 12px var(--mono);color:var(--sec);word-break:break-all}
+.cd2{margin-left:auto;font:600 12px var(--mono);padding:4px 8px;border-radius:8px}
+.u-red{background:var(--red)}.u-orange{background:var(--orange)}.u-green{background:var(--green)}.u-gray{background:var(--ter)}
+.cd2.u-red{background:var(--redBg);color:var(--red)}.cd2.u-orange{background:var(--orangeBg);color:var(--orange)}.cd2.u-green{background:var(--greenBg);color:var(--green)}.cd2.u-gray{background:var(--grayBg);color:var(--gray)}
+.tl{display:flex;align-items:flex-start;gap:0;margin:4px 0}
+.tl div{flex:1;position:relative;text-align:center;font-size:11px;color:var(--sec)}
+.tl div::before{content:"";position:absolute;top:6px;left:-50%;right:50%;height:2px;background:var(--sep)}
+.tl div:first-child::before{display:none}
+.tl div i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 4px;border:2px solid var(--ter);background:var(--card);position:relative;z-index:1}
+.tl div.done i{background:var(--green);border-color:var(--green)}
+.tl div.next i{border-color:var(--accent);box-shadow:0 0 0 4px var(--accentBg)}
+.tl div b{display:block;color:var(--ink);font:600 11px var(--mono)}
+.mod{font-size:13px;background:var(--card2);border:1px solid var(--sep);border-radius:12px;padding:8px 10px}
+.mod b{color:var(--accent)}
+details{border-top:1px solid var(--sep);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+ul{margin:8px 0;padding-left:18px}li{margin:3px 0;font-size:14px}
+.step{background:var(--accentBg);border-radius:12px;padding:10px 12px;font-size:14px}
+.step b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--accent);color:#fff}.btn.sec{background:var(--fill);color:var(--ink)}
+.lic{font-size:13px;border-left:3px solid var(--purple);padding:4px 0 4px 10px;margin:2px 0}
+.empty{text-align:center;color:var(--sec);padding:40px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:12px 0 40px}
+.how .card{padding:18px}
+.how h4{margin:0 0 6px;font:700 16px var(--fd)}
+.rule{background:linear-gradient(160deg,#001A4D,#0A2F6E);color:#fff;border-radius:var(--r);padding:20px;margin-top:12px}
+.rule b{color:var(--cyan)}
+.foot{color:var(--ter);font-size:12px;text-align:center;padding:0 0 90px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;transition:transform .25s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{padding-bottom:78px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><img src="../assets/logo-foton-blanco.png" alt="Foton" onerror="this.remove()"><small>OS · LICITACIONES</small></div>
+      <div class="live"><span class="dot"></span><span id="clock">—</span><span>·</span><span id="upd">Cargando…</span></div>
+    </div>
+    <h1>Radar de Licitaciones</h1>
+    <p class="sub">Procedimientos vigentes en ComprasMX donde entra la línea Aumark S3–S12, con carrocería o vendiéndole a quien licita. Las cuentas regresivas corren en vivo.</p>
+  </div>
+</header>
+<main class="wrap" style="padding:0 16px">
+  <section class="kpis" id="kpis"></section>
+  <div class="agenda" id="agenda" aria-label="Próximos eventos"></div>
+  <div class="tabs">
+    <div class="seg" id="seg"></div>
+    <div class="bar" id="bar"></div>
+  </div>
+  <section id="view"></section>
+</main>
+<div class="foot" id="foot"></div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const D = s => s ? new Date(s.length === 10 ? s + 'T12:00:00-06:00' : s + ':00-06:00') : null;
+  const fmt = s => { const d = D(s); return d ? d.toLocaleDateString('es-MX', {day:'2-digit', month:'short', timeZone:'America/Mexico_City'}) + (s.length > 10 ? ' ' + d.toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'America/Mexico_City'}) : '') : '—'; };
+  const left = s => { const d = D(s); if (!d) return null; return d - Date.now(); };
+  const cd = ms => { if (ms == null) return '—'; if (ms <= 0) return 'Cerrada'; const m = Math.floor(ms / 6e4), dd = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60; return dd ? `${dd} d ${h} h` : h ? `${h} h ${mi} min` : `${mi} min`; };
+  const urg = ms => ms == null ? 'u-gray' : ms <= 0 ? 'u-gray' : ms < 48 * 36e5 ? 'u-red' : ms < 7 * 864e5 ? 'u-orange' : 'u-green';
+  const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 1600); };
+  const COMPRAS = 'https://comprasmx.buengobierno.gob.mx/sitiopublico/#/';
+  let DATA = null, tab = 'directo', q = '', est = '', viab = new Set(['Alta', 'Media', 'Baja']), ocultarCerradas = true;
+
+  async function load() {
+    try {
+      const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+      DATA = await r.json();
+      $('#upd').textContent = 'Datos: ' + fmt(DATA.actualizado);
+      render();
+    } catch (e) { $('#upd').textContent = 'Sin conexión'; }
+  }
+
+  function kpis() {
+    const vivas = DATA.directas.filter(x => x.viab !== 'Descartar' && left(x.apertura) > 0);
+    const serv = DATA.servicios.filter(x => left(x.apertura) > 0);
+    const todos = [...vivas, ...serv];
+    const pronto = todos.filter(x => left(x.apertura) < 72 * 36e5).length;
+    const next = todos.sort((a, b) => left(a.apertura) - left(b.apertura))[0];
+    $('#kpis').innerHTML = `
+      <div class="kpi"><b>${vivas.length}</b><span>Para licitar directo</span></div>
+      <div class="kpi"><b>${serv.length}</b><span>Venta a licitantes</span></div>
+      <div class="kpi hot"><b>${pronto}</b><span>Abren en las próximas 72 h</span></div>
+      <div class="kpi"><span>Próxima apertura</span><span class="cd" data-cd="${next ? next.apertura : ''}">${cd(next && left(next.apertura))}</span><span style="font-size:12px">${next ? esc(next.titulo).slice(0, 48) : ''}</span></div>`;
+  }
+
+  function agenda() {
+    const ev = [];
+    DATA.directas.filter(x => x.viab !== 'Descartar').forEach(x => { if (x.junta) ev.push({w: 'Junta', s: x.junta, t: x.titulo, id: x.num}); ev.push({w: 'Apertura', s: x.apertura, t: x.titulo, id: x.num}); if (x.fallo) ev.push({w: 'Fallo', s: x.fallo, t: x.titulo, id: x.num}); });
+    DATA.servicios.forEach(x => ev.push({w: 'Apertura · servicio', s: x.apertura, t: x.titulo + ' · ' + x.estado, id: x.num}));
+    DATA.porsalir.forEach(x => ev.push({w: 'Cierre comentarios', s: x.cierre, t: x.titulo, id: x.num}));
+    const up = ev.filter(e => left(e.s) > 0).sort((a, b) => left(a.s) - left(b.s)).slice(0, 10);
+    $('#agenda').innerHTML = up.map(e => { const u = urg(left(e.s)); return `<div class="ev" data-go="${esc(e.id)}" style="border-left-color:var(--${u === 'u-red' ? 'red' : u === 'u-orange' ? 'orange' : 'green'})"><div class="w">${esc(e.w)} · ${fmt(e.s)}</div><div class="t">${esc(e.t)}</div><div class="c" data-cd="${e.s}">${cd(left(e.s))}</div></div>`; }).join('');
+  }
+
+  function tabs() {
+    const n = {directo: DATA.directas.filter(x => x.viab !== 'Descartar').length, servicios: DATA.servicios.length, porsalir: DATA.porsalir.length, posventa: DATA.posventa.length};
+    const T = [['directo', 'Licitar directo'], ['servicios', 'Venta a licitantes'], ['porsalir', 'Por salir'], ['posventa', 'Posventa'], ['como', 'Cómo buscar']];
+    $('#seg').innerHTML = T.map(([k, t]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t}${n[k] != null ? `<i>${n[k]}</i>` : ''}</button>`).join('');
+    const estados = [...new Set([...DATA.directas, ...DATA.servicios, ...DATA.posventa].map(x => x.estado).filter(Boolean))].sort();
+    $('#bar').innerHTML = tab === 'como' ? '' : `<input type="search" id="q" placeholder="Buscar dependencia, número, producto…" value="${esc(q)}">
+      <select id="est"><option value="">Todos los estados</option>${estados.map(e => `<option ${e === est ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select>
+      ${tab === 'directo' ? ['Alta', 'Media', 'Baja', 'Descartar'].map(v => `<button class="chip ${viab.has(v) ? 'on' : ''}" data-v="${v}">${v}</button>`).join('') : ''}
+      <label class="chk"><input type="checkbox" id="oc" ${ocultarCerradas ? 'checked' : ''}> Ocultar cerradas</label>`;
+  }
+
+  const match = x => (!q || JSON.stringify(x).toLowerCase().includes(q.toLowerCase())) && (!est || x.estado === est) && (!ocultarCerradas || left(x.apertura || x.cierre) > 0);
+
+  function tl(x) {
+    const pts = [['Junta', x.junta], ['Apertura', x.apertura], ['Fallo', x.fallo], ['Inicio', x.inicio]].filter(p => p[1]);
+    const nextI = pts.findIndex(p => left(p[1]) > 0);
+    return `<div class="tl">${pts.map((p, i) => `<div class="${left(p[1]) <= 0 ? 'done' : i === nextI ? 'next' : ''}"><i></i>${p[0]}<b>${fmt(p[1])}</b></div>`).join('')}</div>`;
+  }
+
+  function cardDirecta(x) {
+    const ms = left(x.apertura), u = urg(ms);
+    const desc = x.viab === 'Descartar';
+    return `<article class="card ${ms <= 0 ? 'past' : ''}" id="c-${esc(x.num)}"><div class="u ${u}"></div><div class="b">
+      <div class="row"><span class="pill p-${x.viab}">${x.viab}</span>${x.conjunta ? '<span class="pill p-info">Propuesta conjunta</span>' : ''}<span class="cd2 ${u}" data-cd="${x.apertura}">${cd(ms)}</span></div>
+      <h3>${esc(x.titulo)}</h3>
+      <div class="meta">${esc(x.dep)}${x.estado ? ' · ' + esc(x.estado) : ''}${x.tipo ? ' · ' + esc(x.tipo) : ''}</div>
+      <div class="num">${esc(x.num)}</div>
+      ${desc ? `<div class="mod">${esc(x.modelos)}</div>` : `<div class="mod">Con qué entrar: <b>${esc(x.modelos)}</b></div>${tl(x)}
+      <div class="step"><b>Siguiente paso</b>${esc(x.paso)}</div>
+      <details><summary>Qué piden y condiciones</summary><ul>${(x.req || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+        <div class="meta">Evaluación: ${esc(x.eval || '—')} · Pago: ${esc(x.pago || 'ver bases')}${x.contacto ? ` · <a href="mailto:${esc(x.contacto)}">${esc(x.contacto)}</a>` : ''}</div></details>`}
+      <div class="acts">${x.url ? `<a class="btn pri" href="${x.url}" target="_blank" rel="noopener">Abrir en ComprasMX ↗</a>` : ''}<button class="btn sec" data-copy="${esc(x.num)}">Copiar número</button></div>
+    </div></article>`;
+  }
+
+  function cardServicio(x) {
+    const ms = left(x.apertura), u = urg(ms);
+    return `<article class="card ${ms <= 0 ? 'past' : ''}" id="c-${esc(x.num)}"><div class="u ${u}"></div><div class="b">
+      <div class="row"><span class="pill p-purple">Servicio</span><span class="pill p-info">${esc(x.estado)}</span><span class="cd2 ${u}" data-cd="${x.apertura}">${cd(ms)}</span></div>
+      <h3>${esc(x.titulo)}</h3>
+      <div class="meta">${esc(x.dep)} · Apertura ${fmt(x.apertura)}</div>
+      <div class="num">${esc(x.num)}</div>
+      <div class="mod">Qué venderle al licitante: <b>${esc(x.vender)}</b></div>
+      <div><div class="meta" style="font-weight:600;margin-bottom:4px">Licitantes (acta de junta)</div>${x.licitantes.length ? x.licitantes.map(l => `<div class="lic">${esc(l)}</div>`).join('') : '<div class="meta">Aún sin acta revisada</div>'}</div>
+      ${x.nota ? `<div class="step"><b>Nota</b>${esc(x.nota)}</div>` : ''}
+      <div class="acts"><a class="btn pri" href="${x.url}" target="_blank" rel="noopener">Abrir en ComprasMX ↗</a><button class="btn sec" data-copy="${esc(x.num)}">Copiar número</button></div>
+    </div></article>`;
+  }
+
+  function cardSimple(x, tipo) {
+    const s = x.apertura || x.cierre, ms = left(s), u = urg(ms);
+    return `<article class="card ${ms <= 0 ? 'past' : ''}" id="c-${esc(x.num)}"><div class="u ${u}"></div><div class="b">
+      <div class="row"><span class="pill ${tipo === 'porsalir' ? 'p-info' : 'p-Media'}">${tipo === 'porsalir' ? 'Proyecto de convocatoria' : 'Posventa'}</span><span class="cd2 ${u}" data-cd="${s}">${cd(ms)}</span></div>
+      <h3>${esc(x.titulo)}</h3>
+      <div class="meta">${esc(x.dep)}${x.estado ? ' · ' + esc(x.estado) : ''} · ${tipo === 'porsalir' ? 'Comentarios hasta' : 'Apertura'} ${fmt(s)}</div>
+      <div class="num">${esc(x.num)}</div>
+      ${x.vender ? `<div class="mod">Cuando salga: <b>${esc(x.vender)}</b></div>` : '<div class="mod">Para talleres de distribuidores: <b>refacciones y servicio</b></div>'}
+      <div class="acts">${x.url ? `<a class="btn pri" href="${x.url}" target="_blank" rel="noopener">Abrir en ComprasMX ↗</a>` : `<a class="btn pri" href="${COMPRAS}" target="_blank" rel="noopener">Buscar en ComprasMX ↗</a>`}<button class="btn sec" data-copy="${esc(x.num)}">Copiar número</button></div>
+    </div></article>`;
+  }
+
+  function como() {
+    const R = [
+      ['Chasis · camión · caja seca · redilas', 'Compra o arrendamiento de unidades de carga', 'Directo: distribuidor o arrendadora + carta LDR'],
+      ['Pipa · cisterna · carro tanque', 'Compra de pipas o servicio de agua en pipa', 'Compra: directo con carrocero. Servicio: vender al pipero'],
+      ['Volteo · grúa · plataforma · canastilla', 'Unidades con equipo montado', 'Directo con carrocero'],
+      ['Recolector · compactador · residuos · basura', 'Camiones de basura o servicio de recolección', 'Compra: directo (S12 Compactadora). Servicio: vender al operador'],
+      ['Vactor · desazolve · hidroneumático', 'Equipos de drenaje sobre chasis', 'Con el fabricante del equipo; revisar GVW mínimo'],
+      ['Refrigerada · última milla · logística', 'Reparto o servicio logístico', 'Compra: directo. Servicio: vender al operador'],
+      ['“Vehículos” · equipo terrestre · parque vehicular', 'Paquetes genéricos', 'Casi siempre pick-up, sedán o SUV: abrir partidas y descartar rápido']];
+    return `<div class="how">${R.map(r => `<div class="card"><h4>${esc(r[0])}</h4><div class="meta">${esc(r[1])}</div><div class="step" style="margin-top:10px"><b>Cómo se entra</b>${esc(r[2])}</div></div>`).join('')}</div>
+      <div class="rule"><b>Regla rápida.</b> Si el tipo de contratación es <b>Adquisiciones</b> o <b>Arrendamientos</b>, se licita directo. Si es <b>Servicios</b>, el gobierno compra el servicio: Foton entra vendiéndole las unidades a quien licita. Los licitantes aparecen en el <b>acta de junta de aclaraciones</b>, el <b>acta de apertura</b> y el <b>fallo</b>.</div>`;
+  }
+
+  function view() {
+    let html = '';
+    const by = k => (a, b) => (left(a[k]) <= 0) - (left(b[k]) <= 0) || D(a[k]) - D(b[k]);
+    if (tab === 'directo') { const L = DATA.directas.filter(x => viab.has(x.viab) && match(x)).sort((a, b) => ['Alta', 'Media', 'Baja', 'Descartar'].indexOf(a.viab) - ['Alta', 'Media', 'Baja', 'Descartar'].indexOf(b.viab) || by('apertura')(a, b)); html = L.map(cardDirecta).join(''); }
+    if (tab === 'servicios') html = DATA.servicios.filter(match).sort(by('apertura')).map(cardServicio).join('');
+    if (tab === 'porsalir') html = DATA.porsalir.filter(match).sort(by('cierre')).map(x => cardSimple(x, 'porsalir')).join('');
+    if (tab === 'posventa') html = DATA.posventa.filter(match).sort(by('apertura')).map(x => cardSimple(x, 'posventa')).join('');
+    $('#view').innerHTML = tab === 'como' ? como() : `<div class="grid">${html || '<div class="empty">Nada con estos filtros.</div>'}</div>`;
+  }
+
+  function render() { kpis(); agenda(); tabs(); view(); $('#foot').textContent = `Fuente: ${DATA.fuente} · ${DATA.revisados.toLocaleString('es-MX')} procedimientos vigentes revisados · actualizado ${fmt(DATA.actualizado)}`; }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; tabs(); view(); return; }
+    const v = e.target.closest('[data-v]'); if (v) { viab.has(v.dataset.v) ? viab.delete(v.dataset.v) : viab.add(v.dataset.v); tabs(); view(); return; }
+    const c = e.target.closest('[data-copy]'); if (c) { navigator.clipboard?.writeText(c.dataset.copy).then(() => toast('Número copiado')); return; }
+    const g = e.target.closest('[data-go]'); if (g) {
+      const id = g.dataset.go; const inS = DATA.servicios.some(x => x.num === id), inP = DATA.porsalir.some(x => x.num === id);
+      tab = inS ? 'servicios' : inP ? 'porsalir' : 'directo'; q = ''; est = ''; tabs(); view();
+      const el = document.getElementById('c-' + id); if (el) { el.scrollIntoView({behavior: 'smooth', block: 'center'}); el.animate([{boxShadow: '0 0 0 4px var(--accent)'}, {boxShadow: 'var(--shadow)'}], {duration: 1400}); }
+    }
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; view(); } });
+  document.addEventListener('change', e => { if (e.target.id === 'est') { est = e.target.value; view(); } if (e.target.id === 'oc') { ocultarCerradas = e.target.checked; view(); } });
+
+  setInterval(() => {
+    $('#clock').textContent = new Date().toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'America/Mexico_City'}) + ' CDMX';
+    document.querySelectorAll('[data-cd]').forEach(el => { const s = el.dataset.cd; if (!s) return; const ms = left(s); el.textContent = cd(ms); if (el.classList.contains('cd2')) { el.classList.remove('u-red', 'u-orange', 'u-green', 'u-gray'); el.classList.add(urg(ms)); } });
+  }, 1000);
+  setInterval(load, 5 * 60 * 1000);
+  load();
+})();
+</script>
+<script src="../_sistema.js" defer></script>
+</body>
+</html>
