@@ -136,7 +136,6 @@ const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json
 
 let pinActual=null, distActual=null;
 
-async function get(path){const r=await fetch(SB_URL+path,{headers:H});if(!r.ok)throw new Error(r.status);return r.json()}
 async function rpc(fn,payload){const r=await fetch(RPC_URL+'/'+fn,{method:'POST',headers:H,body:JSON.stringify(payload)});
   if(!r.ok){const t=await r.text();throw new Error(t)} return r.status===204?null:r.json()}
 
@@ -168,7 +167,7 @@ async function cargarPendientes(){
   const cont=document.getElementById('lista-pendientes');
   cont.innerHTML=`<p class="sub">Cargando…</p>`;
   try{
-    const data=await get('/back_order?distribuidor_id=eq.'+distActual.id+'&resuelto=eq.false&select=id,modelo,folio,fecha_solicitud,obs&order=fecha_solicitud.asc');
+    const data=await rpc('fn_backorder_por_pin?resuelto=eq.false&select=id,modelo,folio,fecha_solicitud,obs&order=fecha_solicitud.asc',{p_pin:pinActual});
     if(!data||data.length===0){ cont.innerHTML=`<p class="sub">Sin pendientes abiertos. 👍</p>`; return; }
     cont.innerHTML=data.map(p=>`
       <div class="pend-item">

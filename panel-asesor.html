@@ -116,7 +116,7 @@ const RUTA=[
   {t:'Acompañamiento', d:'Cierre real en campo junto al gerente regional.'}
 ];
 
-async function get(path){const r=await fetch(SB_URL+path,{headers:H});if(!r.ok)throw new Error(r.status);return r.json()}
+async function porPin(path,pin){const r=await fetch(SB_URL+'/rpc/'+path,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_pin:pin})});if(!r.ok)throw new Error(r.status);return r.json()}
 function diasDesde(s){if(!s)return null;const p=String(s).split('/');
   if(p.length===3){const t=new Date(+p[2],+p[1]-1,+p[0]).getTime();return Math.round((Date.now()-t)/86400000)}
   const t=new Date(s+'T00:00:00').getTime(); return t?Math.round((Date.now()-t)/86400000):null}
@@ -129,8 +129,8 @@ async function validarPin(){
     const vp=await fetch(SB_URL+'/rpc/fn_validar_pin',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({p_pin:pin})}).then(r=>r.json()); const dist=vp&&vp.id?[vp]:[];
     if(!dist||dist.length===0){ err.textContent='PIN no reconocido. Verifica con tu gerente regional.'; err.style.display='block'; return; }
     const d=dist[0];
-    const ve=await get('/vendedores_especialistas?distribuidor_id=eq.'+d.id+'&activo=eq.true&select=*');
-    const pend=await get('/back_order?distribuidor_id=eq.'+d.id+'&resuelto=eq.false&select=id,fecha_solicitud,modelo');
+    const ve=await porPin('fn_vendedores_por_pin?activo=eq.true&select=*',pin);
+    const pend=await porPin('fn_backorder_por_pin?resuelto=eq.false&select=id,fecha_solicitud,modelo',pin);
     try{ sessionStorage.setItem('foton_pin',pin); }catch(e){}
     renderPanel(d, ve[0]||null, pend);
   }catch(e){ err.textContent='Error de conexión. Intenta de nuevo.'; err.style.display='block'; }
