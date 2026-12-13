@@ -311,6 +311,8 @@ async function cargarTodo() {
     ALL_EXAM = await db('/rest/v1/examenes?select=*&order=created_at.desc&limit=500');
     ALL_DET  = await db('/rest/v1/examenes_detalle?select=*&limit=2000');
     if (!Array.isArray(ALL_EXAM)) ALL_EXAM = [];
+    // Los nombres los escribe quien presenta el examen: nunca se insertan como HTML
+    ALL_EXAM.forEach(e => { for (const k in e) if (typeof e[k] === 'string') e[k] = e[k].replace(/[<>"]/g, ''); });
     if (!Array.isArray(ALL_DET))  ALL_DET  = [];
     calcKPIs();
     poblarFiltros();
@@ -488,8 +490,8 @@ function renderCertificados() {
       <td><strong style="color:${e.puntaje>=90?'#0F6B3A':'#1255CC'}">${e.puntaje}%</strong></td>
       <td style="font-size:12px;color:#8A9BB4">${fmtFecha(e.created_at)}</td>
       <td style="display:flex;gap:8px">
-        <button class="btn btn-outline" style="padding:5px 12px;font-size:12px" onclick="verCertAdmin(${JSON.stringify(e).replace(/'/g,'&apos;')})">Ver cert.</button>
-        <button class="btn btn-primary" style="padding:5px 12px;font-size:12px" onclick="imprimirDesdeAdmin(${JSON.stringify(e).replace(/'/g,'&apos;')})">🖨 Imprimir</button>
+        <button class="btn btn-outline" style="padding:5px 12px;font-size:12px" onclick="verCertAdmin(${JSON.stringify(e).replace(/&/g,'&amp;').replace(/"/g,'&quot;')})">Ver cert.</button>
+        <button class="btn btn-primary" style="padding:5px 12px;font-size:12px" onclick="imprimirDesdeAdmin(${JSON.stringify(e).replace(/&/g,'&amp;').replace(/"/g,'&quot;')})">🖨 Imprimir</button>
       </td>
     </tr>`).join('');
 }

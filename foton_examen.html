@@ -646,23 +646,22 @@ async function guardarResultado(pct,pass,tot){
       tipo:S.tipo,puntaje:pct,correctas:S.ok,total:tot,
       salidas:S.ex,aprobado:pass,certificado:pass
     };
-    const examRes=await supaFetch('/rest/v1/examenes',{method:'POST',body:JSON.stringify(examData)});
-    if(examRes&&examRes[0]&&examRes[0].id){
-      const examId=examRes[0].id;
-      const detalleData=detalle.map(d=>({examen_id:examId,...d}));
-      if(detalleData.length)await supaFetch('/rest/v1/examenes_detalle',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(detalleData)});
-    }
+    const examId=await supaFetch('/rest/v1/rpc/fn_examen_guardar',{method:'POST',body:JSON.stringify({p_examen:examData,p_detalle:detalle})});
+    if(typeof examId!=='number')throw new Error('No se guardó el examen');
     showToast('✓ Resultados guardados',2000);
   }catch(e){showToast('⚠ Sin conexión — resultados locales',3000);console.error(e)}
 }
 
+// Los nombres los escribe quien presenta el examen: nunca se insertan como HTML
+function sinHtml(o){for(const k in o)if(typeof o[k]==='string')o[k]=o[k].replace(/[<>"]/g,'');return o}
+
 async function cargarRanking(){
   try{
-    const data=await supaFetch('/rest/v1/examenes?select=nombre,distribuidor,puntaje,tipo,created_at&order=puntaje.desc&limit=20');
+    const data=await supaFetch('/rest/v1/rpc/fn_examen_ranking',{method:'POST',body:'{}'});
     const rl=document.getElementById('r-rank');rl.innerHTML='';
     const med=['🥇','🥈','🥉'],pcls=['g','s','b'];
     if(!data||!data.length){rl.innerHTML='<p style="font-size:13px;color:var(--g400)">Sin datos aún</p>';return}
-    data.forEach((sc,i)=>{
+    data.map(sinHtml).forEach((sc,i)=>{
       const cur=(sc.nombre===S.nombre&&sc.puntaje===S.pct);
       const tipoTag=sc.tipo==='cert'?'<span style="font-size:10px;background:#EEF5FF;color:var(--blue);padding:2px 6px;border-radius:10px;margin-left:4px">Cert.</span>':'';
       rl.innerHTML+='<div class="rank-row'+(cur?' me':'')+'">'+
