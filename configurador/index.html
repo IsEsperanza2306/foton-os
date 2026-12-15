@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurador Foton S3</title>
+<meta name="claude:search" content="Configurador 360 del camión Foton Aumark S3 donde el cliente gira la unidad arrastrando y cambia entre caja seca y redilas sin perder el ángulo. Estilo de configurador de autos en estudio claro, con ficha técnica y botón para cotizar por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: showroom premium, sobrio y seguro, como un configurador de marca automotriz
+   IDEA: la tornamesa de estudio donde la unidad gira frente al cliente
+   PICTURE: el giro 360° fotográfico ocupa el primer pantallazo, con la regla de ángulo debajo
+   COLOUR and TYPE: blanco y gris de estudio, azul Foton #002870 dominante, azul #185FA5 acento; Inter + Barlow Condensed para cifras
+   LAYOUT: barra superior, visor a todo ancho, selector de carrocería, ficha técnica en tabla y cotizar */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1220);--card:light-dark(#ffffff,#121b2e);--ink:light-dark(#0b1a33,#e8eef8);--mute:light-dark(#5a6b85,#9aabc4);--line:light-dark(#dfe6f0,#22304a);--navy:light-dark(#002870,#8fb6ff);--blue:#185FA5;--stage:light-dark(#d9dbde,#1a2234)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px}.brand b{font:800 22px/1 Inter,sans-serif;letter-spacing:.18em}
+.brand span{opacity:.8;font-size:14px}
+.cta-top{color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px}
+.cta-top:hover{background:rgba(255,255,255,.12)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><b>FOTON</b><span>Configurador Línea S</span></div>
+  <a class="cta-top" id="ctaTop" href="#cotizar">Cotizar</a>
+</div></header>
+
+<style>
+.hero{padding-block:clamp(20px,3vw,36px) 8px}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance;color:var(--ink)}
+.hero p{margin:0;color:var(--mute);max-width:62ch}
+.stage{position:relative;margin-top:18px;border-radius:18px;overflow:hidden;background:var(--stage);aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(0,40,112,.35);touch-action:pan-y;cursor:grab;user-select:none}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.88);color:#0b1a33;border-radius:12px;padding:12px 16px;font-size:14px;text-align:center;min-width:220px}
+.load i{display:block;height:4px;border-radius:4px;background:#dfe6f0;margin-top:8px;overflow:hidden}.load i b{display:block;height:100%;width:0;background:#185FA5;transition:width .2s}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(11,26,51,.62);color:#fff;font-size:13px;border-radius:999px;padding:7px 14px;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);color:#0b1a33;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.ruler{display:flex;align-items:center;gap:14px;margin-top:12px}
+.ruler input{flex:1;accent-color:var(--blue);height:44px}
+.deg{width:64px;text-align:right;font-size:22px;color:var(--navy)}
+.ruler button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.ruler button:focus-visible,.chip:focus-visible,.quote:focus-visible{outline:3px solid #4A90D9;outline-offset:2px}
+</style>
+<section class="wrap hero">
+  <h1>Foton S3, gírala y elige su carrocería</h1>
+  <p>Arrastra la unidad para verla desde cualquier ángulo. Al cambiar de carrocería, la vista se queda donde la dejaste.</p>
+  <div class="stage" id="stage" tabindex="0" aria-label="Vista 360 del Foton S3. Arrastra o usa las flechas para girar.">
+    <canvas id="cv" width="1920" height="1080"></canvas>
+    <div class="badge" id="badge">Caja seca</div>
+    <div class="load" id="load">Cargando vista 360°<i><b id="bar"></b></i></div>
+    <div class="hint" id="hint">Arrastra para girar 360°</div>
+  </div>
+  <div class="ruler">
+    <span class="deg num" id="deg">0°</span>
+    <input type="range" id="rng" min="0" max="191" value="0" aria-label="Ángulo de la vista">
+    <button id="spin" type="button" aria-pressed="true">Pausar giro</button>
+  </div>
+</section>
+
+<style>
+.sel{padding-block:22px 6px}
+.sel h2,.spec h2{font-size:20px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:disabled{cursor:not-allowed;opacity:.55}
+.chip small{font-weight:500;font-size:12px;opacity:.8}
+</style>
+<section class="wrap sel">
+  <h2>Carrocería</h2>
+  <div class="chips" id="chips"></div>
+</section>
+
+<style>
+.spec{padding-block:22px 8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:10px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.sub{font-size:13px;color:var(--mute);margin:10px 0 0}
+.quote{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;margin-top:6px}
+.quote:hover{filter:brightness(1.08)}
+.big{font-size:44px;line-height:1;color:var(--navy)}
+@media(max-width:800px){.spec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap spec">
+  <div class="card">
+    <h2>Ficha técnica S3</h2>
+    <table><tbody id="tbl"></tbody></table>
+    <p class="sub">Medidas y capacidades de la ficha técnica Foton S3. La carrocería es de referencia y sus medidas finales dependen del carrocero.</p>
+  </div>
+  <div class="card" id="cotizar">
+    <h2>Cotiza tu S3</h2>
+    <p style="margin:0 0 6px;color:var(--mute)">Configuración elegida</p>
+    <div class="big num" id="sumBody">S3 · Caja seca</div>
+    <p style="margin:14px 0 14px;color:var(--mute)" id="sumTxt"></p>
+    <a class="quote" id="quote" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    <p class="sub">WhatsApp 33 1865 7247</p>
+  </div>
+</section>
+
+<style>
+.foot{padding-block:26px 40px;color:var(--mute);font-size:13px}
+</style>
+<footer class="wrap foot">Vista en 1080p. Imágenes generadas con IA a partir del modelo a escala del S3. Colores y acabados de referencia.</footer>
+
+<script>
+{
+const N=192, PER=24, COLS=6, FW=960, FH=540;
+const BODIES=[
+  {id:'caja',name:'Caja seca',ready:true,dims:'Caja de referencia: 4,200 × 2,160 × 2,185 mm',txt:'Chasis cabina S3 con caja seca de aluminio, puertas traseras y puerta lateral.'},
+  {id:'redilas',name:'Redilas',ready:true,dims:'Plataforma de referencia: 4,200 × 2,160 mm',txt:'Chasis cabina S3 con redilas de madera, cabecera alta y puerta trasera.'},
+  {id:'plataforma',name:'Plataforma',ready:false},{id:'volteo',name:'Volteo',ready:false},
+  {id:'pipa',name:'Pipa',ready:false},{id:'grua',name:'Grúa',ready:false}];
+const SPEC=[['Largo total','5,960 mm'],['Distancia entre ejes','3,360 mm'],['Ancho','1,940 mm'],['Alto (chasis cabina)','2,250 mm'],
+  ['Voladizo delantero','1,110 mm'],['Voladizo trasero','1,490 mm'],['Peso bruto vehicular','6,000 kg'],['Peso chasis cabina','2,385 kg'],
+  ['Carga sobre chasis','3,615 kg'],['Tanque de combustible','120 L'],['Tanque de urea (DEF)','14 L'],['Radio de giro','5,340 mm'],
+  ['Pendiente superable','35.2%'],['Velocidad máxima','130 km/h'],['Pasajeros','3']];
+const $=id=>document.getElementById(id);
+const cv=$('cv'), cx=cv.getContext('2d'), stage=$('stage');
+const sheets={}; // sheets[body][i] = Image | null
+let body='caja', frame=0, spinning=true, shown=null;
+
+function sheetIdx(f){return Math.floor(f/PER)}
+const hd={}; const HDON=()=>stage.clientWidth*(window.devicePixelRatio||1)>1000;
+function draw(){
+  const h=hdImg(body,frame);
+  if(h){const k=frame%HP;cx.drawImage(h,(k%2)*1920,Math.floor(k/2)*1080,1920,1080,0,0,cv.width,cv.height);shown=body;}
+  else{
+    const s=sheets[body]&&sheets[body][sheetIdx(frame)];
+    let b=body;
+    if(!(s&&s.complete&&s.naturalWidth)){ if(!shown) return; b=shown; }
+    const img=sheets[b][sheetIdx(frame)]; if(!(img&&img.complete&&img.naturalWidth)) return;
+    const k=frame%PER; cx.drawImage(img,(k%COLS)*FW,Math.floor(k/COLS)*FH,FW,FH,0,0,cv.width,cv.height);
+    shown=b;
+  }
+  $('deg').textContent=Math.round(frame*360/N)+'°'; $('rng').value=frame;
+}
+let hdBody=null,hdQueue=[],hdActive=0; const HP=4, HS=N/HP;
+function hdImg(b,f){const im=hd[b]&&hd[b][Math.floor(f/HP)];return im&&im.complete&&im.naturalWidth?im:null;}
+function hdStart(b){
+  if(!HDON()) return;
+  if(!hd[b]) hd[b]=Array(HS).fill(null);
+  hdBody=b; const c=Math.floor(frame/HP);
+  hdQueue=[...Array(HS).keys()].filter(i=>!hd[b][i]).sort((x,y)=>{const d=i=>Math.min(Math.abs(i-c),HS-Math.abs(i-c));return d(x)-d(y)});
+  for(let k=hdActive;k<4;k++) hdNext();
+}
+function hdNext(){
+  const b=hdBody; const i=hdQueue.shift(); if(i===undefined) return;
+  if(hd[b][i]) return hdNext();
+  hdActive++; const im=new Image(); im.decoding='async'; hd[b][i]=im;
+  im.onload=im.onerror=()=>{hdActive--; if(b===body&&Math.floor(frame/HP)===i) draw(); hdNext();};
+  im.src=`hd/${b}_${String(i).padStart(2,'0')}.webp`;
+}
+function load(b,first){
+  if(!sheets[b]) sheets[b]=Array(N/PER).fill(null);
+  const order=[...Array(N/PER).keys()].sort((x,y)=>{const c=sheetIdx(frame),d=i=>Math.min(Math.abs(i-c),N/PER-Math.abs(i-c));return d(x)-d(y)});
+  let done=0;
+  return Promise.all(order.map(i=>new Promise(res=>{
+    if(sheets[b][i]){done++;return res();}
+    const im=new Image(); im.decoding='async'; sheets[b][i]=im;
+    im.onload=im.onerror=()=>{done++; if(first){$('bar').style.width=(done*100/order.length)+'%'; if(done===order.length) $('load').style.display='none';} if(b===body) draw(); res();};
+    im.src=`img/${b}_${i}.webp`;
+  })));
+}
+function setFrame(f){frame=((Math.round(f)%N)+N)%N; draw();}
+
+// arrastre con inercia
+let down=false,lastX=0,vel=0,acc=0,lastT=0,raf=0;
+const PX=5; // px por cuadro
+stage.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastT=performance.now();vel=0;stopSpin();stage.classList.add('drag');stage.setPointerCapture(e.pointerId);$('hint').style.opacity=0;});
+stage.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-lastX,now=performance.now();lastX=e.clientX;acc+=dx/PX;const whole=Math.trunc(acc);if(whole){setFrame(frame-whole);acc-=whole;}vel=(dx/PX)/Math.max(1,now-lastT)*16;lastT=now;});
+const up=()=>{if(!down)return;down=false;stage.classList.remove('drag');coast();};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+function coast(){cancelAnimationFrame(raf);let v=vel,a=0;const step=()=>{if(Math.abs(v)<0.05)return;a+=v;const w=Math.trunc(a);if(w){setFrame(frame-w);a-=w;}v*=0.94;raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){stopSpin();setFrame(frame+2);e.preventDefault();}if(e.key==='ArrowRight'){stopSpin();setFrame(frame-2);e.preventDefault();}});
+$('rng').addEventListener('input',e=>{stopSpin();setFrame(+e.target.value);});
+
+// giro automático
+let spinT=0;
+function spinLoop(t){if(!spinning)return;if(t-spinT>1000/24){spinT=t;setFrame(frame+1);}requestAnimationFrame(spinLoop);}
+function stopSpin(){spinning=false;$('spin').textContent='Girar';$('spin').setAttribute('aria-pressed','false');}
+$('spin').addEventListener('click',()=>{if(spinning)stopSpin();else{spinning=true;$('spin').textContent='Pausar giro';$('spin').setAttribute('aria-pressed','true');requestAnimationFrame(spinLoop);}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) stopSpin();
+
+// carrocerías
+function renderChips(){
+  $('chips').innerHTML=BODIES.map(b=>`<button class="chip" type="button" data-id="${b.id}" ${b.ready?'':'disabled'} aria-pressed="${b.id===body}">${b.name}${b.ready?'':' <small>Próximamente</small>'}</button>`).join('');
+}
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;body=c.dataset.id;renderChips();summary();load(body,false).then(draw);draw();hdStart(body);});
+function summary(){
+  const b=BODIES.find(x=>x.id===body);
+  $('badge').textContent=b.name; $('sumBody').textContent='S3 · '+b.name; $('sumTxt').textContent=b.txt+' '+b.dims+'.';
+  const msg=`Hola, me interesa cotizar un Foton S3 con ${b.name.toLowerCase()}. ¿Me pueden dar precio y disponibilidad?`;
+  $('quote').href='https://wa.me/523318657247?text='+encodeURIComponent(msg);
+}
+$('tbl').innerHTML=SPEC.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+$('ctaTop').addEventListener('click',e=>{e.preventDefault();$('cotizar').scrollIntoView({behavior:'smooth'});});
+
+renderChips(); summary();
+load('caja',true).then(()=>{hdStart('caja');return load('redilas',false);});
+if(spinning) requestAnimationFrame(spinLoop);
+setTimeout(()=>{$('hint').style.opacity=0;},5000);
+}
+</script>
+</body>
+</html>
