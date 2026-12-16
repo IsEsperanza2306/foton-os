@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configurador Foton S3</title>
+<title>Configurador Foton Aumark 360°</title>
 <meta name="claude:search" content="Configurador 360 del camión Foton Aumark S3 donde el cliente gira la unidad arrastrando y cambia entre caja seca y redilas sin perder el ángulo. Estilo de configurador de autos en estudio claro, con ficha técnica y botón para cotizar por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -54,8 +54,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .ruler button:focus-visible,.chip:focus-visible,.quote:focus-visible{outline:3px solid #4A90D9;outline-offset:2px}
 </style>
 <section class="wrap hero">
-  <h1>Foton S3, gírala y elige su carrocería</h1>
-  <p>Arrastra la unidad para verla desde cualquier ángulo. Al cambiar de carrocería, la vista se queda donde la dejaste.</p>
+  <h1>Foton Aumark: elige tu modelo y gíralo</h1>
+  <p>Arrastra la unidad para verla desde cualquier ángulo. Al cambiar de modelo o carrocería, la vista se queda donde la dejaste.</p>
   <div class="stage" id="stage" tabindex="0" aria-label="Vista 360 del Foton S3. Arrastra o usa las flechas para girar.">
     <canvas id="cv" width="1920" height="1080"></canvas>
     <div class="badge" id="badge">Caja seca</div>
@@ -79,6 +79,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .chip small{font-weight:500;font-size:12px;opacity:.8}
 </style>
 <section class="wrap sel">
+  <h2>Modelo</h2>
+  <div class="chips" id="models" style="margin-bottom:20px"></div>
   <h2>Carrocería</h2>
   <div class="chips" id="chips"></div>
 </section>
@@ -97,12 +99,12 @@ tr:last-child td{border-bottom:0}
 </style>
 <section class="wrap spec">
   <div class="card">
-    <h2>Ficha técnica S3</h2>
+    <h2 id="specT">Ficha técnica S3</h2>
     <table><tbody id="tbl"></tbody></table>
-    <p class="sub">Medidas y capacidades de la ficha técnica Foton S3. La carrocería es de referencia y sus medidas finales dependen del carrocero.</p>
+    <p class="sub">Datos de ficha técnica Foton. La carrocería es de referencia y sus medidas finales dependen del carrocero.</p>
   </div>
   <div class="card" id="cotizar">
-    <h2>Cotiza tu S3</h2>
+    <h2 id="quoteT">Cotiza tu S3</h2>
     <p style="margin:0 0 6px;color:var(--mute)">Configuración elegida</p>
     <div class="big num" id="sumBody">S3 · Caja seca</div>
     <p style="margin:14px 0 14px;color:var(--mute)" id="sumTxt"></p>
@@ -114,7 +116,7 @@ tr:last-child td{border-bottom:0}
 <style>
 .foot{padding-block:26px 40px;color:var(--mute);font-size:13px}
 </style>
-<footer class="wrap foot">Vista en 1080p. Imágenes generadas con IA a partir del modelo a escala del S3. Colores y acabados de referencia.</footer>
+<footer class="wrap foot">S3: imágenes generadas con IA a partir del modelo a escala. S6, S8 y S12: renders 3D de referencia. El S6 se muestra con la cabina y chasis del S3, y el S8 con los del S12; largo, distancia entre ejes y proporciones de la unidad real pueden variar. Carrocerías, colores y acabados de referencia.</footer>
 
 <script>
 {
@@ -129,6 +131,23 @@ const SPEC=[['Largo total','5,960 mm'],['Distancia entre ejes','3,360 mm'],['Anc
   ['Carga sobre chasis','3,615 kg'],['Tanque de combustible','120 L'],['Tanque de urea (DEF)','14 L'],['Radio de giro','5,340 mm'],
   ['Pendiente superable','35.2%'],['Velocidad máxima','130 km/h'],['Pasajeros','3']];
 const $=id=>document.getElementById(id);
+// S6, S8 y S12: 72 vistas cada uno (cada 5°). El ángulo se comparte con el S3.
+const MODELS={s3:{n:'S3'},
+ s6:{n:'S6',v:'MT',spec:[['Motor','Cummins ISF F3.8EVIE170'],['Cilindrada','3.8 L · Euro VI'],['Potencia','168 HP'],['Torque','443 lb-pie'],['Transmisión','Mecánica 6 velocidades'],['Peso bruto vehicular','10,000 kg'],['Carga máxima','6,570 kg'],['Distancia entre ejes','3,800 mm'],['Tanque de combustible','160 L'],['Frenos','Neumáticos ABS+EBD']]},
+ s8:{n:'S8',v:'AMT',spec:[['Motor','Cummins F4.5 EVID220'],['Cilindrada','4.5 L · Euro VI'],['Potencia','220 HP'],['Torque','560 lb-pie'],['Transmisión','ZF AMT 6 velocidades'],['Peso bruto vehicular','13,700 kg'],['Carga sobre chasis','8,900 kg'],['Tanque de combustible','260 L'],['Tanque de urea (DEF)','25 L'],['Radio de giro','8,990 mm'],['Velocidad máxima','100 km/h']]},
+ s12:{n:'S12',v:'AMT',spec:[['Motor','Cummins ISD D6.7EVIE290'],['Cilindrada','6.7 L · Euro VI'],['Potencia','285 HP'],['Torque','811 lb-pie'],['Transmisión','Automatizada 9 velocidades'],['Peso bruto vehicular','18,000 kg'],['Carga máxima','13,050 kg'],['Distancia entre ejes','5,150 mm'],['Tanque de combustible','450 L'],['Frenos','Neumáticos ABS+EBD+ESP']]}};
+const NM=72, views={}; let model='s3';
+const viewIdx=()=>(Math.round(frame*NM/N)-9+NM)%NM;
+function loadModel(m){
+  if(views[m]) return;
+  const c=viewIdx(), dist=i=>Math.min(Math.abs(i-c),NM-Math.abs(i-c));
+  const q=[...Array(NM).keys()].sort((x,y)=>dist(x)-dist(y)); views[m]=Array(NM).fill(null);
+  let done=0; $('load').style.display='';  $('bar').style.width='0';
+  const next=()=>{const i=q.shift(); if(i===undefined) return; const im=new Image(); views[m][i]=im;
+    im.onload=im.onerror=()=>{done++; if(m===model){$('bar').style.width=(done*100/NM)+'%'; if(done>=NM) $('load').style.display='none'; if(i===viewIdx()) draw();} next();};
+    im.src=`m/${m}/${String(i).padStart(2,'0')}.webp`;};
+  for(let k=0;k<6;k++) next();
+}
 const cv=$('cv'), cx=cv.getContext('2d'), stage=$('stage');
 const sheets={}; // sheets[body][i] = Image | null
 let body='caja', frame=0, spinning=true, shown=null;
@@ -136,6 +155,11 @@ let body='caja', frame=0, spinning=true, shown=null;
 function sheetIdx(f){return Math.floor(f/PER)}
 const hd={}; const HDON=()=>stage.clientWidth*(window.devicePixelRatio||1)>1000;
 function draw(){
+  if(model!=='s3'){
+    const im=views[model]&&views[model][viewIdx()];
+    if(im&&im.complete&&im.naturalWidth) cx.drawImage(im,0,0,cv.width,cv.height);
+    $('deg').textContent=Math.round(frame*360/N)+'°'; $('rng').value=frame; return;
+  }
   const h=hdImg(body,frame);
   if(h){const k=frame%HP;cx.drawImage(h,(k%2)*1920,Math.floor(k/2)*1080,1920,1080,0,0,cv.width,cv.height);shown=body;}
   else{
@@ -161,7 +185,7 @@ function hdNext(){
   const b=hdBody; const i=hdQueue.shift(); if(i===undefined) return;
   if(hd[b][i]) return hdNext();
   hdActive++; const im=new Image(); im.decoding='async'; hd[b][i]=im;
-  im.onload=im.onerror=()=>{hdActive--; if(b===body&&Math.floor(frame/HP)===i) draw(); hdNext();};
+  im.onload=im.onerror=()=>{hdActive--; if(model==='s3'&&b===body&&Math.floor(frame/HP)===i) draw(); hdNext();};
   im.src=`hd/${b}_${String(i).padStart(2,'0')}.webp`;
 }
 function load(b,first){
@@ -171,7 +195,7 @@ function load(b,first){
   return Promise.all(order.map(i=>new Promise(res=>{
     if(sheets[b][i]){done++;return res();}
     const im=new Image(); im.decoding='async'; sheets[b][i]=im;
-    im.onload=im.onerror=()=>{done++; if(first){$('bar').style.width=(done*100/order.length)+'%'; if(done===order.length) $('load').style.display='none';} if(b===body) draw(); res();};
+    im.onload=im.onerror=()=>{done++; if(first&&model==='s3'){$('bar').style.width=(done*100/order.length)+'%'; if(done===order.length) $('load').style.display='none';} if(b===body) draw(); res();};
     im.src=`img/${b}_${i}.webp`;
   })));
 }
@@ -197,16 +221,21 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches) stopSpin();
 
 // carrocerías
 function renderChips(){
-  $('chips').innerHTML=BODIES.map(b=>`<button class="chip" type="button" data-id="${b.id}" ${b.ready?'':'disabled'} aria-pressed="${b.id===body}">${b.name}${b.ready?'':' <small>Próximamente</small>'}</button>`).join('');
+  $('models').innerHTML=Object.entries(MODELS).map(([id,m])=>`<button class="chip" type="button" data-id="${id}" aria-pressed="${id===model}">${m.n}</button>`).join('');
+  $('chips').innerHTML=BODIES.map(b=>{const ok=b.ready&&(model==='s3'||b.id==='caja');return `<button class="chip" type="button" data-id="${b.id}" ${ok?'':'disabled'} aria-pressed="${b.id===body}">${b.name}${ok?'':' <small>Próximamente</small>'}</button>`}).join('');
 }
-$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;body=c.dataset.id;renderChips();summary();load(body,false).then(draw);draw();hdStart(body);});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;body=c.dataset.id;renderChips();summary();if(model==='s3'){load(body,false).then(draw);draw();hdStart(body);}});
+$('models').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;model=c.dataset.id;if(model!=='s3'){body='caja';loadModel(model);if(views[model].every(i=>i&&i.complete))$('load').style.display='none';}else{$('load').style.display='none';load(body,false).then(draw);hdStart(body);}renderChips();summary();draw();});
 function summary(){
-  const b=BODIES.find(x=>x.id===body);
-  $('badge').textContent=b.name; $('sumBody').textContent='S3 · '+b.name; $('sumTxt').textContent=b.txt+' '+b.dims+'.';
-  const msg=`Hola, me interesa cotizar un Foton S3 con ${b.name.toLowerCase()}. ¿Me pueden dar precio y disponibilidad?`;
+  const b=BODIES.find(x=>x.id===body), m=MODELS[model], s3=model==='s3';
+  $('badge').textContent=m.n+' · '+b.name; $('sumBody').textContent=m.n+' · '+b.name;
+  $('sumTxt').textContent=s3?b.txt+' '+b.dims+'.':`Aumark ${m.n} ${m.v} con caja seca. Las medidas finales dependen del carrocero.`;
+  $('specT').textContent='Ficha técnica '+m.n+(s3?'':' '+m.v); $('quoteT').textContent='Cotiza tu '+m.n;
+  stage.setAttribute('aria-label',`Vista 360 del Foton ${m.n}. Arrastra o usa las flechas para girar.`);
+  $('tbl').innerHTML=(s3?SPEC:m.spec).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  const msg=`Hola, me interesa cotizar un Foton ${m.n} con ${b.name.toLowerCase()}. ¿Me pueden dar precio y disponibilidad?`;
   $('quote').href='https://wa.me/523318657247?text='+encodeURIComponent(msg);
 }
-$('tbl').innerHTML=SPEC.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
 $('ctaTop').addEventListener('click',e=>{e.preventDefault();$('cotizar').scrollIntoView({behavior:'smooth'});});
 
 renderChips(); summary();
