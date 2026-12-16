@@ -4,99 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configurador Foton Aumark 360°</title>
-<meta name="claude:search" content="Configurador 360 del camión Foton Aumark S3 donde el cliente gira la unidad arrastrando y cambia entre caja seca y redilas sin perder el ángulo. Estilo de configurador de autos en estudio claro, con ficha técnica y botón para cotizar por WhatsApp.">
+<meta name="claude:search" content="Configurador 360 de camiones Foton Aumark S3, S5, S6, S8 y S12 en estudio. El cliente gira la unidad, hace zoom, cambia de modelo y carrocería, y sube su logo o color para verlo aplicado en los costados y puertas de la caja seca. Ficha técnica y cotización por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: showroom premium, sobrio y seguro, como un configurador de marca automotriz
-   IDEA: la tornamesa de estudio donde la unidad gira frente al cliente
-   PICTURE: el giro 360° fotográfico ocupa el primer pantallazo, con la regla de ángulo debajo
-   COLOUR and TYPE: blanco y gris de estudio, azul Foton #002870 dominante, azul #185FA5 acento; Inter + Barlow Condensed para cifras
-   LAYOUT: barra superior, visor a todo ancho, selector de carrocería, ficha técnica en tabla y cotizar */
+   IDEA: la tornamesa de estudio donde la unidad gira frente al cliente, y el cliente la rotula con su marca
+   COLOUR and TYPE: blanco y gris de estudio, azul Foton #002870 dominante, azul #185FA5 acento; Inter + Barlow Condensed para cifras */
 :root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1220);--card:light-dark(#ffffff,#121b2e);--ink:light-dark(#0b1a33,#e8eef8);--mute:light-dark(#5a6b85,#9aabc4);--line:light-dark(#dfe6f0,#22304a);--navy:light-dark(#002870,#8fb6ff);--blue:#185FA5;--stage:light-dark(#d9dbde,#1a2234)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid #4A90D9;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
+
 .top{background:var(--navy);color:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:12px}.brand b{font:800 22px/1 Inter,sans-serif;letter-spacing:.18em}
 .brand span{opacity:.8;font-size:14px}
 .cta-top{color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px}
 .cta-top:hover{background:rgba(255,255,255,.12)}
-</style>
-<header class="top"><div class="wrap">
-  <div class="brand"><b>FOTON</b><span>Configurador Línea S</span></div>
-  <a class="cta-top" id="ctaTop" href="#cotizar">Cotizar</a>
-</div></header>
 
-<style>
-.hero{padding-block:clamp(20px,3vw,36px) 8px}
-.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance;color:var(--ink)}
-.hero p{margin:0;color:var(--mute);max-width:62ch}
-.stage{position:relative;margin-top:18px;border-radius:18px;overflow:hidden;background:var(--stage);aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(0,40,112,.35);touch-action:pan-y;cursor:grab;user-select:none}
+.hero{padding-block:clamp(20px,3vw,36px) 0}
+@media(max-width:900px){.studio .stage{position:sticky;top:8px;z-index:5}}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0;color:var(--mute);max-width:66ch}
+.stage{position:relative;margin-top:18px;border-radius:18px;overflow:hidden;background:var(--stage);aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(0,40,112,.35);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.zoomed{touch-action:none;cursor:move}
 .stage.drag{cursor:grabbing}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.88);color:#0b1a33;border-radius:12px;padding:12px 16px;font-size:14px;text-align:center;min-width:220px}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.9);color:#0b1a33;border-radius:12px;padding:12px 16px;font-size:14px;text-align:center;min-width:220px}
 .load i{display:block;height:4px;border-radius:4px;background:#dfe6f0;margin-top:8px;overflow:hidden}.load i b{display:block;height:100%;width:0;background:#185FA5;transition:width .2s}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(11,26,51,.62);color:#fff;font-size:13px;border-radius:999px;padding:7px 14px;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 .badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);color:#0b1a33;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.92);color:#0b1a33;font:700 20px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.zoom button:disabled{opacity:.45;cursor:default}
+@media(max-width:600px){.zoom{flex-direction:row;top:auto;bottom:10px;right:10px;gap:6px}.zoom button{width:38px;height:38px;font-size:17px}.badge{font-size:12px;padding:5px 10px;top:10px;left:10px}}
 .ruler{display:flex;align-items:center;gap:14px;margin-top:12px}
 .ruler input{flex:1;accent-color:var(--blue);height:44px}
 .deg{width:64px;text-align:right;font-size:22px;color:var(--navy)}
-.ruler button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-.ruler button:focus-visible,.chip:focus-visible,.quote:focus-visible{outline:3px solid #4A90D9;outline-offset:2px}
-</style>
-<section class="wrap hero">
-  <h1>Foton Aumark: elige tu modelo y gíralo</h1>
-  <p>Arrastra la unidad para verla desde cualquier ángulo. Al cambiar de modelo o carrocería, la vista se queda donde la dejaste.</p>
-  <div class="stage" id="stage" tabindex="0" aria-label="Vista 360 del Foton S3. Arrastra o usa las flechas para girar.">
-    <canvas id="cv" width="1920" height="1080"></canvas>
-    <div class="badge" id="badge">Caja seca</div>
-    <div class="load" id="load">Cargando vista 360°<i><b id="bar"></b></i></div>
-    <div class="hint" id="hint">Arrastra para girar 360°</div>
-  </div>
-  <div class="ruler">
-    <span class="deg num" id="deg">0°</span>
-    <input type="range" id="rng" min="0" max="191" value="0" aria-label="Ángulo de la vista">
-    <button id="spin" type="button" aria-pressed="true">Pausar giro</button>
-  </div>
-</section>
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 
-<style>
 .sel{padding-block:22px 6px}
-.sel h2,.spec h2{font-size:20px;margin:0 0 12px}
+h2{font-size:20px;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chip:disabled{cursor:not-allowed;opacity:.55}
 .chip small{font-weight:500;font-size:12px;opacity:.8}
-</style>
-<section class="wrap sel">
-  <h2>Modelo</h2>
-  <div class="chips" id="models" style="margin-bottom:20px"></div>
-  <h2>Carrocería</h2>
-  <div class="chips" id="chips"></div>
-</section>
 
-<style>
-.spec{padding-block:22px 8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.brandkit{padding-block:22px 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kit h3{font-size:15px;margin:0 0 10px}
+.kit .muted{font-size:13px;color:var(--mute);margin:0 0 10px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.sw label.pick{width:40px;height:40px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;cursor:pointer;overflow:hidden;position:relative;font-size:18px}
+.sw label.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.up label.btn input{display:none}
+.thumb{width:56px;height:44px;border-radius:8px;border:1px solid var(--line);background:repeating-conic-gradient(#e9edf3 0 25%,#fff 0 50%) 0 0/12px 12px;object-fit:contain;display:none}
+.rng{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:8px}
+.rng input{accent-color:var(--blue);height:32px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:8px}
+.ctrl[hidden]{display:none}
+.kitbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.kitbar .note{font-size:13px;color:var(--mute);margin-left:auto}
+.off{padding:12px 14px;border-radius:12px;background:light-dark(#fff6e5,#2a2210);color:light-dark(#7a4b00,#f3cf8a);font-size:14px;margin-bottom:14px}
+@media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}.kitbar .note{margin-left:0}}
+
+.spec{padding-block:22px 8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
 table{width:100%;border-collapse:collapse;font-size:15px}
-td{padding:10px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td{padding:10px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 .sub{font-size:13px;color:var(--mute);margin:10px 0 0}
 .quote{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;margin-top:6px}
 .quote:hover{filter:brightness(1.08)}
 .big{font-size:44px;line-height:1;color:var(--navy)}
 @media(max-width:800px){.spec{grid-template-columns:minmax(0,1fr)}}
+.foot{padding-block:26px 40px;color:var(--mute);font-size:13px}
 </style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><b>FOTON</b><span>Configurador Línea S</span></div>
+  <a class="cta-top" id="ctaTop" href="#cotizar">Cotizar</a>
+</div></header>
+
+<section class="wrap hero">
+  <h1>Foton Aumark: elige tu modelo y ponle tu marca</h1>
+  <p>Gira la unidad, acércate para ver detalles y sube tu logo para verlo en la caja y en las puertas.</p>
+</section>
+<div class="wrap studio">
+  <div class="stage" id="stage" tabindex="0" aria-label="Vista 360 del Foton. Arrastra o usa las flechas para girar; usa más y menos para acercar.">
+    <canvas id="cv" width="1920" height="1080"></canvas>
+    <div class="badge" id="badge">S3 · Caja seca</div>
+    <div class="zoom">
+      <button type="button" id="zin" aria-label="Acercar">+</button>
+      <button type="button" id="zout" aria-label="Alejar" disabled>−</button>
+      <button type="button" id="zreset" aria-label="Ver completo" disabled>⤢</button>
+    </div>
+    <div class="load" id="load">Cargando vista 360°<i><b id="bar"></b></i></div>
+    <div class="hint" id="hint">Arrastra para girar · usa + o doble clic para acercar</div>
+  </div>
+  <div class="ruler">
+    <span class="deg num" id="deg">0°</span>
+    <input type="range" id="rng" min="0" max="71" value="0" aria-label="Ángulo de la vista">
+    <button class="btn" id="spin" type="button" aria-pressed="true">Pausar giro</button>
+  </div>
+
+<section class="sel">
+  <h2>Modelo</h2>
+  <div class="chips" id="models" style="margin-bottom:20px"></div>
+  <h2>Carrocería</h2>
+  <div class="chips" id="chips"></div>
+</section>
+
+<section class="brandkit">
+  <div class="card">
+    <h2>Tu marca en la caja</h2>
+    <div class="off" id="kitOff" hidden>El logo y el color se aplican sobre la caja seca. Cambia a caja seca para verlos.</div>
+    <div class="kit">
+      <div>
+        <h3>Color de la caja</h3>
+        <p class="muted">Se aplica en costados y puertas.</p>
+        <div class="sw" id="colors"></div>
+      </div>
+      <div>
+        <h3>Costados</h3>
+        <p class="muted">PNG con fondo transparente se ve mejor.</p>
+        <div class="up">
+          <label class="btn"><input type="file" id="fSide" accept="image/*">Subir logo</label>
+          <img class="thumb" id="tSide" alt="">
+          <button class="btn" type="button" id="xSide" hidden>Quitar</button>
+        </div>
+        <div class="ctrl" id="cSide" hidden>
+          <div class="rng"><span>Tamaño</span><input type="range" id="sSide" min="15" max="100" value="60" aria-label="Tamaño del logo en costados"></div>
+          <div class="rng"><span>Cabina ↔ atrás</span><input type="range" id="xSidePos" min="0" max="100" value="50" aria-label="Posición horizontal del logo en costados"></div>
+          <div class="rng"><span>Altura</span><input type="range" id="ySide" min="0" max="100" value="55" aria-label="Altura del logo en costados"></div>
+          <label class="chk"><input type="checkbox" id="fillSide"> Cubrir todo el costado (lona o vinil completo)</label>
+        </div>
+      </div>
+      <div>
+        <h3>Puertas traseras</h3>
+        <p class="muted">Puede ser el mismo logo u otro.</p>
+        <div class="up">
+          <label class="btn"><input type="file" id="fRear" accept="image/*">Subir logo</label>
+          <img class="thumb" id="tRear" alt="">
+          <button class="btn" type="button" id="sameRear" hidden>Usar el de costados</button>
+          <button class="btn" type="button" id="xRear" hidden>Quitar</button>
+        </div>
+        <div class="ctrl" id="cRear" hidden>
+          <div class="rng"><span>Tamaño</span><input type="range" id="sRear" min="15" max="100" value="50" aria-label="Tamaño del logo en puertas"></div>
+          <div class="rng"><span>Altura</span><input type="range" id="yRear" min="0" max="100" value="58" aria-label="Altura del logo en puertas"></div>
+          <label class="chk"><input type="checkbox" id="fillRear"> Cubrir todas las puertas</label>
+        </div>
+      </div>
+    </div>
+    <div class="kitbar">
+      <button class="btn" type="button" data-go="0">Ver 3/4</button>
+      <button class="btn" type="button" data-go="63">Ver costado</button>
+      <button class="btn" type="button" data-go="45">Ver puertas</button>
+      <button class="btn primary" type="button" id="dl">Descargar imagen</button>
+      <button class="btn" type="button" id="share" hidden>Compartir</button>
+      <span class="note">Tu imagen se queda en tu dispositivo: no se sube a ningún servidor.</span>
+    </div>
+  </div>
+</section>
+</div>
+
 <section class="wrap spec">
   <div class="card">
     <h2 id="specT">Ficha técnica S3</h2>
@@ -109,139 +193,315 @@ tr:last-child td{border-bottom:0}
     <div class="big num" id="sumBody">S3 · Caja seca</div>
     <p style="margin:14px 0 14px;color:var(--mute)" id="sumTxt"></p>
     <a class="quote" id="quote" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-    <p class="sub">WhatsApp 33 1865 7247</p>
+    <p class="sub" id="quoteSub">WhatsApp 33 1865 7247</p>
   </div>
 </section>
 
-<style>
-.foot{padding-block:26px 40px;color:var(--mute);font-size:13px}
-</style>
-<footer class="wrap foot">S3: imágenes generadas con IA a partir del modelo a escala. S6, S8 y S12: renders 3D de referencia. El S6 se muestra con la cabina y chasis del S3, y el S8 con los del S12; largo, distancia entre ejes y proporciones de la unidad real pueden variar. Carrocerías, colores y acabados de referencia.</footer>
+<footer class="wrap foot">Vistas de caja seca: renders 3D de referencia hechos con modelos de Foton. S3, S5 y S6 se muestran con la misma cabina y chasis, y S8 y S12 con la misma; largo, distancia entre ejes y proporciones de cada versión pueden variar. Vista de redilas: imágenes generadas con IA a partir del modelo a escala. Carrocerías, colores, logos y acabados son una simulación de referencia.</footer>
 
 <script>
 {
-const N=192, PER=24, COLS=6, FW=960, FH=540;
-const BODIES=[
-  {id:'caja',name:'Caja seca',ready:true,dims:'Caja de referencia: 4,200 × 2,160 × 2,185 mm',txt:'Chasis cabina S3 con caja seca de aluminio, puertas traseras y puerta lateral.'},
-  {id:'redilas',name:'Redilas',ready:true,dims:'Plataforma de referencia: 4,200 × 2,160 mm',txt:'Chasis cabina S3 con redilas de madera, cabecera alta y puerta trasera.'},
-  {id:'plataforma',name:'Plataforma',ready:false},{id:'volteo',name:'Volteo',ready:false},
-  {id:'pipa',name:'Pipa',ready:false},{id:'grua',name:'Grúa',ready:false}];
-const SPEC=[['Largo total','5,960 mm'],['Distancia entre ejes','3,360 mm'],['Ancho','1,940 mm'],['Alto (chasis cabina)','2,250 mm'],
-  ['Voladizo delantero','1,110 mm'],['Voladizo trasero','1,490 mm'],['Peso bruto vehicular','6,000 kg'],['Peso chasis cabina','2,385 kg'],
-  ['Carga sobre chasis','3,615 kg'],['Tanque de combustible','120 L'],['Tanque de urea (DEF)','14 L'],['Radio de giro','5,340 mm'],
-  ['Pendiente superable','35.2%'],['Velocidad máxima','130 km/h'],['Pasajeros','3']];
 const $=id=>document.getElementById(id);
-// S6, S8 y S12: 72 vistas cada uno (cada 5°). El ángulo se comparte con el S3.
-const MODELS={s3:{n:'S3'},
- s6:{n:'S6',v:'MT',spec:[['Motor','Cummins ISF F3.8EVIE170'],['Cilindrada','3.8 L · Euro VI'],['Potencia','168 HP'],['Torque','443 lb-pie'],['Transmisión','Mecánica 6 velocidades'],['Peso bruto vehicular','10,000 kg'],['Carga máxima','6,570 kg'],['Distancia entre ejes','3,800 mm'],['Tanque de combustible','160 L'],['Frenos','Neumáticos ABS+EBD']]},
- s8:{n:'S8',v:'AMT',spec:[['Motor','Cummins F4.5 EVID220'],['Cilindrada','4.5 L · Euro VI'],['Potencia','220 HP'],['Torque','560 lb-pie'],['Transmisión','ZF AMT 6 velocidades'],['Peso bruto vehicular','13,700 kg'],['Carga sobre chasis','8,900 kg'],['Tanque de combustible','260 L'],['Tanque de urea (DEF)','25 L'],['Radio de giro','8,990 mm'],['Velocidad máxima','100 km/h']]},
- s12:{n:'S12',v:'AMT',spec:[['Motor','Cummins ISD D6.7EVIE290'],['Cilindrada','6.7 L · Euro VI'],['Potencia','285 HP'],['Torque','811 lb-pie'],['Transmisión','Automatizada 9 velocidades'],['Peso bruto vehicular','18,000 kg'],['Carga máxima','13,050 kg'],['Distancia entre ejes','5,150 mm'],['Tanque de combustible','450 L'],['Frenos','Neumáticos ABS+EBD+ESP']]}};
-const NM=72, views={}; let model='s3';
-const viewIdx=()=>(Math.round(frame*NM/N)-9+NM)%NM;
-function loadModel(m){
-  if(views[m]) return;
-  const c=viewIdx(), dist=i=>Math.min(Math.abs(i-c),NM-Math.abs(i-c));
-  const q=[...Array(NM).keys()].sort((x,y)=>dist(x)-dist(y)); views[m]=Array(NM).fill(null);
-  let done=0; $('load').style.display='';  $('bar').style.width='0';
-  const next=()=>{const i=q.shift(); if(i===undefined) return; const im=new Image(); views[m][i]=im;
-    im.onload=im.onerror=()=>{done++; if(m===model){$('bar').style.width=(done*100/NM)+'%'; if(done>=NM) $('load').style.display='none'; if(i===viewIdx()) draw();} next();};
-    im.src=`m/${m}/${String(i).padStart(2,'0')}.webp`;};
-  for(let k=0;k<6;k++) next();
-}
-const cv=$('cv'), cx=cv.getContext('2d'), stage=$('stage');
-const sheets={}; // sheets[body][i] = Image | null
-let body='caja', frame=0, spinning=true, shown=null;
+const NJ=72;
+const MODELS={
+ s3:{n:'S3',v:'MT / AMT',base:'b6',patch:'s3',spec:[['Motor','Cummins F2.5EVIE150'],['Cilindrada','2.5 L · Euro VI'],['Potencia','148 HP'],['Torque','295 lb-pie'],['Transmisión','Mecánica o automatizada, 5 velocidades'],['Peso bruto vehicular','6,000 kg'],['Carga sobre chasis','3,615 kg'],['Distancia entre ejes','3,360 mm'],['Largo total','5,960 mm'],['Tanque de combustible','120 L'],['Frenos','Neumáticos ABS+EBD']]},
+ s5:{n:'S5',v:'MT / AMT',base:'b6',patch:'s5',spec:[['Motor','Cummins ISF F3.8EVIE156'],['Cilindrada','3.8 L · Euro VI'],['Potencia','154 HP'],['Torque','405 lb-pie'],['Transmisión','Mecánica o automatizada, 6 velocidades'],['Peso bruto vehicular','8,500 kg'],['Carga máxima','5,786 kg'],['Distancia entre ejes','3,360 mm'],['Tanque de combustible','120 L'],['Frenos','Neumáticos ABS+EBD']]},
+ s6:{n:'S6',v:'MT',base:'b6',spec:[['Motor','Cummins ISF F3.8EVIE170'],['Cilindrada','3.8 L · Euro VI'],['Potencia','168 HP'],['Torque','443 lb-pie'],['Transmisión','Mecánica 6 velocidades'],['Peso bruto vehicular','10,000 kg'],['Carga máxima','6,570 kg'],['Distancia entre ejes','3,800 mm'],['Tanque de combustible','160 L'],['Frenos','Neumáticos ABS+EBD']]},
+ s8:{n:'S8',v:'AMT',base:'b12',patch:'s8',spec:[['Motor','Cummins F4.5 EVID220'],['Cilindrada','4.5 L · Euro VI'],['Potencia','220 HP'],['Torque','560 lb-pie'],['Transmisión','ZF AMT 6 velocidades'],['Peso bruto vehicular','13,700 kg'],['Carga sobre chasis','8,900 kg'],['Tanque de combustible','260 L'],['Tanque de urea (DEF)','25 L'],['Radio de giro','8,990 mm'],['Velocidad máxima','100 km/h']]},
+ s12:{n:'S12',v:'AMT',base:'b12',spec:[['Motor','Cummins ISD D6.7EVIE290'],['Cilindrada','6.7 L · Euro VI'],['Potencia','285 HP'],['Torque','811 lb-pie'],['Transmisión','Automatizada 9 velocidades'],['Peso bruto vehicular','18,000 kg'],['Carga máxima','13,050 kg'],['Distancia entre ejes','5,150 mm'],['Tanque de combustible','450 L'],['Frenos','Neumáticos ABS+EBD+ESP']]}};
+const BODIES=[{id:'caja',name:'Caja seca',txt:'con caja seca de referencia'},{id:'redilas',name:'Redilas',only:['s3','s5'],txt:'con redilas de madera de referencia'},
+  {id:'plataforma',name:'Plataforma',off:1},{id:'volteo',name:'Volteo',off:1},{id:'pipa',name:'Pipa',off:1},{id:'grua',name:'Grúa',off:1}];
+const COLORS=[[null,'Original'],['#ffffff','Blanco'],['#002870','Azul Foton'],['#185fa5','Azul'],['#c8102e','Rojo'],['#f2b705','Amarillo'],['#1e7b3c','Verde'],['#e86a10','Naranja'],['#1b1d21','Negro']];
 
-function sheetIdx(f){return Math.floor(f/PER)}
-const hd={}; const HDON=()=>stage.clientWidth*(window.devicePixelRatio||1)>1000;
-function draw(){
-  if(model!=='s3'){
-    const im=views[model]&&views[model][viewIdx()];
-    if(im&&im.complete&&im.naturalWidth) cx.drawImage(im,0,0,cv.width,cv.height);
-    $('deg').textContent=Math.round(frame*360/N)+'°'; $('rng').value=frame; return;
+const cv=$('cv'), stage=$('stage');
+let model='s3', body='caja', j=0, spinning=true, view={x:.5,y:.5,z:1}, busy=false;
+const deco={color:null, side:{img:null,size:.6,x:.5,y:.55,fill:false}, rear:{img:null,size:.5,y:.58,fill:false}};
+const decoOn=()=>!!(deco.color||deco.side.img||deco.rear.img);
+
+// ---------- datos por base 3D ----------
+const BASES={};
+function baseOf(m){return MODELS[m].base}
+function B(b){ if(!BASES[b]) BASES[b]={info:null,lo:Array(NJ).fill(null),hi:new Map(),mapBlob:{lo:new Map(),hi:new Map()},mapBmp:new Map(),patch:{}}; return BASES[b]; }
+const pad=i=>String(i).padStart(2,'0');
+function img(src){return new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});}
+async function loadBase(b,progress){
+  const S=B(b);
+  if(!S.info) S.info=await fetch(`m/${b}/info.json`).then(r=>r.json());
+  const m=MODELS[model], pv=m.patch;
+  const order=[...Array(NJ).keys()].sort((x,y)=>dj(x)-dj(y));
+  const jobs=[]; let done=0;
+  const total=order.length+(pv?Object.keys(S.info.patches[pv]||{}).length:0);
+  const tick=()=>{done++; progress&&progress(done/total);};
+  for(const i of order) if(!S.lo[i]) jobs.push(()=>img(`m/${b}/lo/${pad(i)}.webp`).then(im=>{S.lo[i]=im;tick();if(i===j)req();})); else tick();
+  if(pv){ S.patch[pv]=S.patch[pv]||{}; for(const k of Object.keys(S.info.patches[pv]||{})) if(!S.patch[pv][k]) jobs.push(()=>img(`m/${b}/p/${pv}_${k}.webp`).then(im=>{S.patch[pv][k]=im;tick();if(+k===j)req();})); else tick(); }
+  await pool(jobs,6);
+}
+async function pool(jobs,n){let k=0;await Promise.all(Array(n).fill(0).map(async()=>{while(k<jobs.length){await jobs[k++]();}}));}
+const dj=i=>{const d=Math.abs(i-j);return Math.min(d,NJ-d)};
+function hiFrame(b,i){
+  const S=B(b); if(S.hi.has(i)) return S.hi.get(i);
+  const p=img(`m/${b}/hi/${pad(i)}.webp`).then(im=>{S.hi.set(i,im);req();return im;});
+  S.hi.set(i,p); if(S.hi.size>14){const k=S.hi.keys().next().value; if(k!==i) S.hi.delete(k);} return p;
+}
+async function mapFrame(b,i,hi){
+  const S=B(b), key=(hi?'h':'l')+i;
+  if(S.mapBmp.has(key)){const v=S.mapBmp.get(key); S.mapBmp.delete(key); S.mapBmp.set(key,v); return v;}
+  const store=S.mapBlob[hi?'hi':'lo'];
+  let blob=store.get(i); if(!blob){blob=fetch(`m/${b}/${hi?'map':'maplo'}/${pad(i)}.webp`).then(r=>r.blob()); store.set(i,blob);}
+  const p=blob.then(bl=>createImageBitmap(bl,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(bm=>{ if(S.mapBmp.get(key)===p) S.mapBmp.set(key,bm); else bm.close&&bm.close(); req(); return bm; });
+  S.mapBmp.set(key,p);
+  while(S.mapBmp.size>10){const k=S.mapBmp.keys().next().value; const v=S.mapBmp.get(k); S.mapBmp.delete(k); if(v&&v.close) v.close();}
+  return p;
+}
+function prefetchMaps(b){ const S=B(b); const order=[...Array(NJ).keys()].sort((x,y)=>dj(x)-dj(y));
+  pool(order.map(i=>()=>{ if(S.mapBlob.lo.has(i)) return Promise.resolve(); const p=fetch(`m/${b}/maplo/${pad(i)}.webp`).then(r=>r.blob()); S.mapBlob.lo.set(i,p); return p.catch(()=>{}); }),4); }
+
+// ---------- redilas (imágenes IA del S3: 192 cuadros en hojas) ----------
+const AI={N:192,PER:24,COLS:6,sheets:[],hd:[]};
+const aiF=()=>Math.round(j*AI.N/NJ)%AI.N;
+function aiSheet(s){ if(!AI.sheets[s]) AI.sheets[s]=img(`img/redilas_${s}.webp`).then(im=>{AI.sheets[s]=im;req();return im;}); return AI.sheets[s]; }
+function aiHd(s){ if(!AI.hd[s]) AI.hd[s]=img(`hd/redilas_${pad(s)}.webp`).then(im=>{AI.hd[s]=im;req();return im;}); return AI.hd[s]; }
+async function loadAI(progress){ let d=0; const order=[...Array(8).keys()].sort((a,b)=>Math.abs(a-Math.floor(aiF()/24))-Math.abs(b-Math.floor(aiF()/24)));
+  await pool(order.map(s=>()=>Promise.resolve(aiSheet(s)).then(()=>{d++;progress&&progress(d/8);})),4); }
+const oc=document.createElement('canvas'), ox=oc.getContext('2d');
+
+// ---------- WebGL ----------
+const gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,premultipliedAlpha:false,alpha:false});
+let P,U={},T={};
+const VS=`#version 300 es
+out vec2 vUv; void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vUv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float; precision highp int;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uB,uM,uS0,uS1,uR,uP; uniform vec3 uView; uniform int uMapOn,uPOn; uniform ivec3 uFace; uniform vec4 uPR; uniform vec2 uPF; uniform float uRef;
+vec4 dec(ivec2 p){vec3 c=floor(texelFetch(uM,p,0).rgb*255.+.5);float V=mod(c.g,16.)*256.+c.b;if(V<.5)return vec4(-1.);
+ float U=c.r*16.+floor(c.g/16.);return vec4(floor((V-1.)/1365.),U/4095.,mod(V-1.,1365.)/1364.,1.);}
+void main(){
+ vec2 iuv=uView.xy+(vUv-.5)/uView.z;
+ vec4 col=texture(uB,iuv);
+ if(uPOn==1){vec2 p=(iuv-uPR.xy)/uPR.zw; if(p.x>=0.&&p.y>=0.&&p.x<=1.&&p.y<=1.){
+   float a=smoothstep(0.,uPF.x,p.x)*smoothstep(0.,uPF.x,1.-p.x)*smoothstep(0.,uPF.y,p.y)*smoothstep(0.,uPF.y,1.-p.y); col=mix(col,texture(uP,p),a);}}
+ if(uMapOn==1){
+  ivec2 sz=textureSize(uM,0),mx=sz-1; vec2 t=iuv*vec2(sz)-.5; ivec2 i0=ivec2(floor(t)); vec2 fr=t-floor(t);
+  vec4 a=dec(clamp(i0,ivec2(0),mx)),b=dec(clamp(i0+ivec2(1,0),ivec2(0),mx)),c=dec(clamp(i0+ivec2(0,1),ivec2(0),mx)),d=dec(clamp(i0+ivec2(1,1),ivec2(0),mx));
+  vec4 m; if(a.w>0.&&b.w>0.&&c.w>0.&&d.w>0.&&a.x==b.x&&a.x==c.x&&a.x==d.x) m=mix(mix(a,b,fr.x),mix(c,d,fr.x),fr.y);
+  else m=dec(clamp(ivec2(floor(t+.5)),ivec2(0),mx));
+  if(m.w>0.){int f=int(m.x+.5); vec2 q=vec2(m.y,1.-m.z); vec4 dd=vec4(0.);
+   if(f==0&&uFace.x==1) dd=texture(uS0,q); else if(f==1&&uFace.y==1) dd=texture(uS1,q); else if(f==2&&uFace.z==1) dd=texture(uR,q);
+   float l=dot(col.rgb,vec3(.2126,.7152,.0722)); col.rgb=mix(col.rgb,dd.rgb*clamp(l/uRef,0.,1.15),dd.a);}
+ }
+ o=vec4(col.rgb,1.);
+}`;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x;}
+function tex(nearest){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);const f=nearest?gl.NEAREST:gl.LINEAR;
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,nearest?f:gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));return t;}
+const keys={};
+function upload(name,src,key,nearest){ if(keys[name]===key) return; keys[name]=key; gl.bindTexture(gl.TEXTURE_2D,T[name]);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src); if(!nearest) gl.generateMipmap(gl.TEXTURE_2D); }
+if(gl){
+  P=gl.createProgram(); gl.attachShader(P,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(P); gl.useProgram(P);
+  ['uB','uM','uS0','uS1','uR','uP','uView','uMapOn','uPOn','uFace','uPR','uPF','uRef'].forEach(n=>U[n]=gl.getUniformLocation(P,n));
+  ['B','M','S0','S1','R','P'].forEach((n,i)=>{T[n]=tex(n==='M');gl.uniform1i(U['u'+n],i);});
+} else { $('kitOff').hidden=false; $('kitOff').textContent='Tu navegador no permite aplicar el logo en vivo. Prueba con Chrome, Edge o Safari actualizado.'; }
+const c2=gl?null:cv.getContext('2d');
+
+// ---------- caras de la caja (lienzos con color + logo) ----------
+const faces={S0:document.createElement('canvas'),S1:document.createElement('canvas'),R:document.createElement('canvas')};
+let faceOn=[0,0,0], faceKey=0;
+function compose(){
+  if(!gl) return; const S=B(baseOf(model)); if(!S.info) return; const bx=S.info.box;
+  const spec=[['S0',bx.Ly,deco.side,'s0'],['S1',bx.Ly,deco.side,'s1'],['R',bx.Lx,deco.rear,'r']];
+  spec.forEach(([k,L,d,kind],i)=>{
+    const c=faces[k], W=2048, H=Math.round(W*bx.Lz/L); c.width=W; c.height=H; const x=c.getContext('2d'); x.clearRect(0,0,W,H);
+    if(deco.color){x.fillStyle=deco.color;x.fillRect(0,0,W,H);}
+    if(d.img){ const ar=d.img.naturalWidth/d.img.naturalHeight||1;
+      if(d.fill){ const s=Math.max(W/d.img.naturalWidth,H/d.img.naturalHeight); const w=d.img.naturalWidth*s,h=d.img.naturalHeight*s; x.drawImage(d.img,(W-w)/2,(H-h)/2,w,h); }
+      else { let h=d.size*H, w=h*ar; const mw=W*(kind==="r"?.78:.92); if(w>mw){w=mw;h=w/ar;}
+        const fx=kind==='r'?.5:(kind==='s0'?1-d.x:d.x); let cx=fx*W, cy=(1-d.y)*H;
+        cx=Math.min(Math.max(cx,w/2+W*.02),W-w/2-W*.02); cy=Math.min(Math.max(cy,h/2+H*.02),H-h/2-H*.02);
+        x.drawImage(d.img,cx-w/2,cy-h/2,w,h); } }
+    faceOn[i]=(deco.color||d.img)?1:0;
+    if(faceOn[i]) upload(k,c,'f'+(++faceKey),false);
+  });
+  req();
+}
+
+// ---------- dibujo ----------
+let pending=false, lastDrawKey='';
+function req(){ if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;render();});} }
+const idle=()=>!spinning&&!dragging;
+function wantHi(){ return view.z>1.01 || idle(); }
+function source(){
+  if(body==='redilas'){
+    const f=aiF(); const hs=Math.floor(f/4); let hd=wantHi()?AI.hd[hs]:null;
+    if(wantHi()&&!hd) aiHd(hs);
+    if(hd instanceof Image){ const k=f%4; oc.width=1920;oc.height=1080; ox.drawImage(hd,(k%2)*1920,Math.floor(k/2)*1080,1920,1080,0,0,1920,1080); return {src:oc,key:'rh'+f}; }
+    const s=Math.floor(f/AI.PER), sh=AI.sheets[s]; if(!(sh instanceof Image)){aiSheet(s);return null;}
+    const k=f%AI.PER; oc.width=960;oc.height=540; ox.drawImage(sh,(k%AI.COLS)*960,Math.floor(k/AI.COLS)*540,960,540,0,0,960,540); return {src:oc,key:'rl'+f};
   }
-  const h=hdImg(body,frame);
-  if(h){const k=frame%HP;cx.drawImage(h,(k%2)*1920,Math.floor(k/2)*1080,1920,1080,0,0,cv.width,cv.height);shown=body;}
-  else{
-    const s=sheets[body]&&sheets[body][sheetIdx(frame)];
-    let b=body;
-    if(!(s&&s.complete&&s.naturalWidth)){ if(!shown) return; b=shown; }
-    const img=sheets[b][sheetIdx(frame)]; if(!(img&&img.complete&&img.naturalWidth)) return;
-    const k=frame%PER; cx.drawImage(img,(k%COLS)*FW,Math.floor(k/COLS)*FH,FW,FH,0,0,cv.width,cv.height);
-    shown=b;
+  const b=baseOf(model), S=B(b);
+  if(wantHi()){ const h=S.hi.get(j); if(h instanceof Image) return {src:h,key:b+'h'+j,hi:true}; if(!h) hiFrame(b,j); }
+  const lo=S.lo[j]; return lo?{src:lo,key:b+'l'+j,hi:false}:null;
+}
+function render(){
+  const s=source(); if(!s) return;
+  const b=baseOf(model), S=B(b), m=MODELS[model];
+  let pr=null,pim=null;
+  if(body==='caja'&&m.patch&&S.info){ pr=(S.info.patches[m.patch]||{})[pad(j)]; if(pr){ pim=S.patch[m.patch]&&S.patch[m.patch][pad(j)]; if(!pim) return; } }
+  let map=null;
+  if(gl&&body==='caja'&&decoOn()){
+    const key=(s.hi?'h':'l')+j, bm=S.mapBmp.get(key);
+    if(!(bm instanceof ImageBitmap)){ if(!bm) mapFrame(b,j,s.hi); return; }
+    map=bm; S.mapBmp.delete(key); S.mapBmp.set(key,bm);
   }
-  $('deg').textContent=Math.round(frame*360/N)+'°'; $('rng').value=frame;
+  sizeCanvas();
+  if(!gl){ const W=cv.width,H=cv.height,iw=s.src.width,ih=s.src.height; const sw=iw/view.z,shh=ih/view.z;
+    c2.drawImage(s.src,view.x*iw-sw/2,view.y*ih-shh/2,sw,shh,0,0,W,H);
+    if(pr&&pim){ const sx=W/(1920/view.z), x0=(pr[0]-(view.x*1920-960/view.z))*sx, y0=(pr[1]-(view.y*1080-540/view.z))*sx; c2.drawImage(pim,x0,y0,pr[2]*sx,pr[3]*sx); }
+    return post(); }
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.activeTexture(gl.TEXTURE0); upload('B',s.src,s.key,false);
+  gl.uniform1i(U.uPOn,pr?1:0);
+  if(pr){ gl.activeTexture(gl.TEXTURE5); upload('P',pim,m.patch+j,false); gl.uniform4f(U.uPR,pr[0]/1920,pr[1]/1080,pr[2]/1920,pr[3]/1080); gl.uniform2f(U.uPF,Math.min(.3,14/pr[2]),Math.min(.3,14/pr[3])); }
+  gl.uniform1i(U.uMapOn,map?1:0);
+  if(map){ gl.activeTexture(gl.TEXTURE1); upload('M',map,b+(s.hi?'h':'l')+j,true);
+    ['S0','S1','R'].forEach((k,i)=>{gl.activeTexture(gl.TEXTURE2+i);gl.bindTexture(gl.TEXTURE_2D,T[k]);});
+    gl.uniform3i(U.uFace,...faceOn); gl.uniform1f(U.uRef,S.info.ref||.85); }
+  gl.uniform3f(U.uView,view.x,view.y,view.z);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  post();
 }
-let hdBody=null,hdQueue=[],hdActive=0; const HP=4, HS=N/HP;
-function hdImg(b,f){const im=hd[b]&&hd[b][Math.floor(f/HP)];return im&&im.complete&&im.naturalWidth?im:null;}
-function hdStart(b){
-  if(!HDON()) return;
-  if(!hd[b]) hd[b]=Array(HS).fill(null);
-  hdBody=b; const c=Math.floor(frame/HP);
-  hdQueue=[...Array(HS).keys()].filter(i=>!hd[b][i]).sort((x,y)=>{const d=i=>Math.min(Math.abs(i-c),HS-Math.abs(i-c));return d(x)-d(y)});
-  for(let k=hdActive;k<4;k++) hdNext();
-}
-function hdNext(){
-  const b=hdBody; const i=hdQueue.shift(); if(i===undefined) return;
-  if(hd[b][i]) return hdNext();
-  hdActive++; const im=new Image(); im.decoding='async'; hd[b][i]=im;
-  im.onload=im.onerror=()=>{hdActive--; if(model==='s3'&&b===body&&Math.floor(frame/HP)===i) draw(); hdNext();};
-  im.src=`hd/${b}_${String(i).padStart(2,'0')}.webp`;
-}
-function load(b,first){
-  if(!sheets[b]) sheets[b]=Array(N/PER).fill(null);
-  const order=[...Array(N/PER).keys()].sort((x,y)=>{const c=sheetIdx(frame),d=i=>Math.min(Math.abs(i-c),N/PER-Math.abs(i-c));return d(x)-d(y)});
-  let done=0;
-  return Promise.all(order.map(i=>new Promise(res=>{
-    if(sheets[b][i]){done++;return res();}
-    const im=new Image(); im.decoding='async'; sheets[b][i]=im;
-    im.onload=im.onerror=()=>{done++; if(first&&model==='s3'){$('bar').style.width=(done*100/order.length)+'%'; if(done===order.length) $('load').style.display='none';} if(b===body) draw(); res();};
-    im.src=`img/${b}_${i}.webp`;
-  })));
-}
-function setFrame(f){frame=((Math.round(f)%N)+N)%N; draw();}
+function post(){ $('deg').textContent=(j*5)+'°'; $('rng').value=j; }
+let noResize=false;
+function sizeCanvas(){ if(noResize) return; const d=Math.min(2,window.devicePixelRatio||1), w=Math.round(stage.clientWidth*d), h=Math.round(w*9/16); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} }
+addEventListener('resize',req);
+function setJ(n){ j=((Math.round(n)%NJ)+NJ)%NJ; req(); hiTimer(); }
+let ht=0; function hiTimer(){ clearTimeout(ht); ht=setTimeout(req,180); }
 
-// arrastre con inercia
-let down=false,lastX=0,vel=0,acc=0,lastT=0,raf=0;
-const PX=5; // px por cuadro
-stage.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastT=performance.now();vel=0;stopSpin();stage.classList.add('drag');stage.setPointerCapture(e.pointerId);$('hint').style.opacity=0;});
-stage.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-lastX,now=performance.now();lastX=e.clientX;acc+=dx/PX;const whole=Math.trunc(acc);if(whole){setFrame(frame-whole);acc-=whole;}vel=(dx/PX)/Math.max(1,now-lastT)*16;lastT=now;});
-const up=()=>{if(!down)return;down=false;stage.classList.remove('drag');coast();};
-stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
-function coast(){cancelAnimationFrame(raf);let v=vel,a=0;const step=()=>{if(Math.abs(v)<0.05)return;a+=v;const w=Math.trunc(a);if(w){setFrame(frame-w);a-=w;}v*=0.94;raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
-stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){stopSpin();setFrame(frame+2);e.preventDefault();}if(e.key==='ArrowRight'){stopSpin();setFrame(frame-2);e.preventDefault();}});
-$('rng').addEventListener('input',e=>{stopSpin();setFrame(+e.target.value);});
+// ---------- zoom ----------
+const zmax=()=>Math.max(2,Math.min(4,1920/stage.clientWidth*1.25));
+function setView(z,ax,ay,sx,sy){ // mantiene el punto de imagen (ax,ay) bajo la posición de pantalla (sx,sy)
+  z=Math.min(zmax(),Math.max(1,z)); let x=ax-(sx-.5)/z, y=ay-(sy-.5)/z; const h=.5/z; x=Math.min(1-h,Math.max(h,x)); y=Math.min(1-h,Math.max(h,y));
+  view={x,y,z}; stage.classList.toggle('zoomed',z>1.01); $('zout').disabled=$('zreset').disabled=z<=1.01; $('zin').disabled=z>=zmax()-.01;
+  $('hint').textContent=z>1.01?'Arrastra para mover · usa la barra para girar':'Arrastra para girar · usa + o doble clic para acercar';
+  if(z>1.01) stopSpin(); req(); hiTimer();
+}
+const toImg=(sx,sy)=>[view.x+(sx-.5)/view.z, view.y+(sy-.5)/view.z];
+function zoomAt(f,sx=.5,sy=.5){ const [ax,ay]=toImg(sx,sy); setView(view.z*f,ax,ay,sx,sy); }
+$('zin').onclick=()=>zoomAt(1.5); $('zout').onclick=()=>zoomAt(1/1.5); $('zreset').onclick=()=>setView(1,.5,.5,.5,.5);
+const rel=e=>{const r=stage.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];};
+stage.addEventListener('wheel',e=>{ if(!e.ctrlKey&&!e.metaKey&&view.z<=1.01) return; e.preventDefault(); const [sx,sy]=rel(e); zoomAt(Math.exp(-e.deltaY*.0018),sx,sy); },{passive:false});
+stage.addEventListener('dblclick',e=>{ const [sx,sy]=rel(e); if(view.z>1.01) setView(1,.5,.5,.5,.5); else zoomAt(2.2,sx,sy); });
 
-// giro automático
+// ---------- arrastre, pellizco e inercia ----------
+const pts=new Map(); let dragging=false,lastX=0,lastY=0,vel=0,acc=0,lastT=0,raf=0,pinch=null;
+const PX=7;
+stage.addEventListener('pointerdown',e=>{ if(e.target.closest('.zoom')) return; pts.set(e.pointerId,e); stage.setPointerCapture(e.pointerId); $('hint').style.opacity=0;
+  if(pts.size===2){ const [a,b]=[...pts.values()]; const [sx,sy]=rel({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2});
+    pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:view.z,a:toImg(sx,sy)}; stopSpin(); return; }
+  dragging=true; lastX=e.clientX; lastY=e.clientY; lastT=performance.now(); vel=0; cancelAnimationFrame(raf); stopSpin(); stage.classList.add('drag'); });
+stage.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,e);
+  if(pinch&&pts.size===2){ const [a,b]=[...pts.values()]; const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); const [sx,sy]=rel({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2});
+    setView(pinch.z*d/pinch.d,pinch.a[0],pinch.a[1],sx,sy); return; }
+  if(!dragging) return; const dx=e.clientX-lastX, dy=e.clientY-lastY, now=performance.now(); lastX=e.clientX; lastY=e.clientY;
+  if(view.z>1.01){ const r=stage.getBoundingClientRect(); setView(view.z,view.x-dx/r.width/view.z,view.y-dy/r.height/view.z,.5,.5); return; }
+  acc+=dx/PX; const w=Math.trunc(acc); if(w){setJ(j-w);acc-=w;} vel=(dx/PX)/Math.max(1,now-lastT)*16; lastT=now; });
+const up=e=>{ pts.delete(e.pointerId); if(pts.size<2) pinch=null; if(pts.size) return; if(!dragging) return; dragging=false; stage.classList.remove('drag'); if(view.z<=1.01) coast(); else hiTimer(); };
+stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up);
+function coast(){ cancelAnimationFrame(raf); let v=vel,a=0; const step=()=>{ if(Math.abs(v)<.05){hiTimer();return;} a+=v; const w=Math.trunc(a); if(w){setJ(j-w);a-=w;} v*=.93; raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); }
+stage.addEventListener('keydown',e=>{ const k=e.key;
+  if(k==='ArrowLeft'){stopSpin();setJ(j+1);e.preventDefault();} else if(k==='ArrowRight'){stopSpin();setJ(j-1);e.preventDefault();}
+  else if(k==='+'||k==='='){zoomAt(1.5);e.preventDefault();} else if(k==='-'){zoomAt(1/1.5);e.preventDefault();} });
+$('rng').addEventListener('input',e=>{stopSpin();setJ(+e.target.value);});
+
+// ---------- giro automático ----------
 let spinT=0;
-function spinLoop(t){if(!spinning)return;if(t-spinT>1000/24){spinT=t;setFrame(frame+1);}requestAnimationFrame(spinLoop);}
-function stopSpin(){spinning=false;$('spin').textContent='Girar';$('spin').setAttribute('aria-pressed','false');}
-$('spin').addEventListener('click',()=>{if(spinning)stopSpin();else{spinning=true;$('spin').textContent='Pausar giro';$('spin').setAttribute('aria-pressed','true');requestAnimationFrame(spinLoop);}});
+function spinLoop(t){ if(!spinning) return; if(t-spinT>1000/12){spinT=t;setJ(j+1);} requestAnimationFrame(spinLoop); }
+function stopSpin(){ if(!spinning) return; spinning=false; $('spin').textContent='Girar'; $('spin').setAttribute('aria-pressed','false'); hiTimer(); }
+function startSpin(){ if(spinning) return; setView(1,.5,.5,.5,.5); spinning=true; $('spin').textContent='Pausar giro'; $('spin').setAttribute('aria-pressed','true'); requestAnimationFrame(spinLoop); }
+$('spin').addEventListener('click',()=>spinning?stopSpin():startSpin());
 if(matchMedia('(prefers-reduced-motion: reduce)').matches) stopSpin();
+let goT=0;
+function goTo(t){ stopSpin(); setView(1,.5,.5,.5,.5); cancelAnimationFrame(raf); clearTimeout(goT);
+  const step=()=>{ let d=((t-j)%NJ+NJ)%NJ; if(d>NJ/2) d-=NJ; if(!d){hiTimer();return;} setJ(j+Math.sign(d)); goT=setTimeout(step,45); }; step(); }
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ if(body!=='caja') pickBody('caja'); goTo(+b.dataset.go); showStage(); });
 
-// carrocerías
+// ---------- modelo y carrocería ----------
 function renderChips(){
   $('models').innerHTML=Object.entries(MODELS).map(([id,m])=>`<button class="chip" type="button" data-id="${id}" aria-pressed="${id===model}">${m.n}</button>`).join('');
-  $('chips').innerHTML=BODIES.map(b=>{const ok=b.ready&&(model==='s3'||b.id==='caja');return `<button class="chip" type="button" data-id="${b.id}" ${ok?'':'disabled'} aria-pressed="${b.id===body}">${b.name}${ok?'':' <small>Próximamente</small>'}</button>`}).join('');
+  $('chips').innerHTML=BODIES.map(b=>{const ok=!b.off&&(!b.only||b.only.includes(model));return `<button class="chip" type="button" data-id="${b.id}" ${ok?'':'disabled'} aria-pressed="${b.id===body}">${b.name}${ok?'':` <small>${b.off?'Próximamente':'Solo S3 y S5'}</small>`}</button>`}).join('');
+  $('kitOff').hidden=!gl?false:body==='caja';
 }
-$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;body=c.dataset.id;renderChips();summary();if(model==='s3'){load(body,false).then(draw);draw();hdStart(body);}});
-$('models').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;model=c.dataset.id;if(model!=='s3'){body='caja';loadModel(model);if(views[model].every(i=>i&&i.complete))$('load').style.display='none';}else{$('load').style.display='none';load(body,false).then(draw);hdStart(body);}renderChips();summary();draw();});
+let loadTok=0;
+async function activate(){
+  const tok=++loadTok; renderChips(); summary();
+  const done=()=>{ if(tok===loadTok) $('load').style.display='none'; };
+  const prog=f=>{ if(tok!==loadTok) return; $('bar').style.width=(f*100)+'%'; if(f>=1) done(); };
+  if(body==='redilas'){ const ready=AI.sheets.filter(x=>x instanceof Image).length===8; if(!ready){$('load').style.display='';prog(0);} await loadAI(prog); done(); req(); return; }
+  const b=baseOf(model), S=B(b), pv=MODELS[model].patch;
+  const ready=S.info&&S.lo.every(Boolean)&&(!pv||(S.patch[pv]&&Object.keys(S.info.patches[pv]||{}).every(k=>S.patch[pv][k])));
+  if(!ready){ $('load').style.display=''; prog(0); }
+  await loadBase(b,prog); done(); compose(); if(decoOn()) prefetchMaps(b); req();
+}
+function pickBody(id){ body=id; activate(); }
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c||c.disabled) return; pickBody(c.dataset.id);});
+$('models').addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c) return; model=c.dataset.id; const bd=BODIES.find(x=>x.id===body); if(bd.only&&!bd.only.includes(model)) body='caja'; activate();});
 function summary(){
-  const b=BODIES.find(x=>x.id===body), m=MODELS[model], s3=model==='s3';
+  const b=BODIES.find(x=>x.id===body), m=MODELS[model], br=body==='caja'&&decoOn();
   $('badge').textContent=m.n+' · '+b.name; $('sumBody').textContent=m.n+' · '+b.name;
-  $('sumTxt').textContent=s3?b.txt+' '+b.dims+'.':`Aumark ${m.n} ${m.v} con caja seca. Las medidas finales dependen del carrocero.`;
-  $('specT').textContent='Ficha técnica '+m.n+(s3?'':' '+m.v); $('quoteT').textContent='Cotiza tu '+m.n;
-  stage.setAttribute('aria-label',`Vista 360 del Foton ${m.n}. Arrastra o usa las flechas para girar.`);
-  $('tbl').innerHTML=(s3?SPEC:m.spec).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
-  const msg=`Hola, me interesa cotizar un Foton ${m.n} con ${b.name.toLowerCase()}. ¿Me pueden dar precio y disponibilidad?`;
+  $('sumTxt').textContent=`Aumark ${m.n} ${m.v} ${b.txt}${br?', con tu logo o color en la caja':''}. Las medidas finales dependen del carrocero.`;
+  $('specT').textContent='Ficha técnica '+m.n+' '+m.v; $('quoteT').textContent='Cotiza tu '+m.n;
+  $('tbl').innerHTML=m.spec.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  const msg=`Hola, me interesa cotizar un Foton ${m.n} con ${b.name.toLowerCase()}${br?' rotulada con mi marca (te comparto la imagen del configurador)':''}. ¿Me pueden dar precio y disponibilidad?`;
   $('quote').href='https://wa.me/523318657247?text='+encodeURIComponent(msg);
+  $('quoteSub').textContent=br?'Descarga la imagen arriba y mándala en el mismo chat. WhatsApp 33 1865 7247':'WhatsApp 33 1865 7247';
 }
 $('ctaTop').addEventListener('click',e=>{e.preventDefault();$('cotizar').scrollIntoView({behavior:'smooth'});});
 
-renderChips(); summary();
-load('caja',true).then(()=>{hdStart('caja');return load('redilas',false);});
-if(spinning) requestAnimationFrame(spinLoop);
-setTimeout(()=>{$('hint').style.opacity=0;},5000);
+// ---------- panel de marca ----------
+function showStage(){ const r=stage.getBoundingClientRect(); if(innerWidth>900&&(r.bottom<80||r.top>innerHeight-120)) stage.scrollIntoView({behavior:'smooth',block:'center'}); }
+$('colors').innerHTML=COLORS.map(([c,n],i)=>`<button type="button" data-c="${c||''}" aria-pressed="${i===0}" aria-label="${n}" title="${n}" style="background:${c||'linear-gradient(135deg,#fff 45%,#c9d1dc 45% 55%,#fff 55%)'}"></button>`).join('')+
+  `<label class="pick" title="Otro color" aria-label="Otro color">+<input type="color" id="cPick" value="#3a7bd5"></label>`;
+function setColor(c){ deco.color=c||null; document.querySelectorAll('#colors button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.c||null)===deco.color))); changed(); }
+$('colors').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setColor(b.dataset.c);});
+$('cPick').addEventListener('input',e=>setColor(e.target.value));
+function changed(){ if(body!=='caja'&&decoOn()) pickBody('caja'); compose(); summary(); if(decoOn()){ prefetchMaps(baseOf(model)); if(spinning) stopSpin(); } }
+function readImg(file){ return new Promise(r=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>r(im); im.onerror=()=>{alert('No pude leer esa imagen. Prueba con PNG o JPG.');r(null);}; im.src=u; }); }
+function bindFace(k,ids){
+  const d=deco[k];
+  $(ids.f).addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; const im=await readImg(f); e.target.value=''; if(!im) return; setImg(im); goTo(k==='side'?63:45); showStage(); });
+  function setImg(im){ d.img=im; $(ids.t).src=im?im.src:''; $(ids.t).style.display=im?'block':'none'; $(ids.x).hidden=!im; $(ids.c).hidden=!im; $('sameRear').hidden=!deco.side.img||!!deco.rear.img; changed(); }
+  d.set=setImg;
+  $(ids.x).onclick=()=>setImg(null);
+  $(ids.s).oninput=e=>{d.size=e.target.value/100;compose();};
+  $(ids.y).oninput=e=>{d.y=e.target.value/100;compose();};
+  if(ids.xp) $(ids.xp).oninput=e=>{d.x=e.target.value/100;compose();};
+  $(ids.fill).onchange=e=>{d.fill=e.target.checked; [ids.s,ids.y,ids.xp].filter(Boolean).forEach(i=>$(i).disabled=d.fill); compose();};
+}
+bindFace('side',{f:'fSide',t:'tSide',x:'xSide',c:'cSide',s:'sSide',y:'ySide',xp:'xSidePos',fill:'fillSide'});
+bindFace('rear',{f:'fRear',t:'tRear',x:'xRear',c:'cRear',s:'sRear',y:'yRear',fill:'fillRear',same:'sameRear'});
+$('sameRear').onclick=()=>{ deco.rear.set(deco.side.img); goTo(45); showStage(); };
+
+// ---------- descargar / compartir ----------
+async function snapshot(){
+  if(!gl) return new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+  stopSpin(); const b=baseOf(model);
+  if(body==='caja'){ await hiFrame(b,j); if(decoOn()){ const S=B(b),k='h'+j; if(!(S.mapBmp.get(k) instanceof ImageBitmap)) await mapFrame(b,j,true); } } else { await aiHd(Math.floor(aiF()/4)); }
+  noResize=true; cv.width=1920; cv.height=1080; render();
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93)); noResize=false; req(); return blob;
+}
+const fname=()=>`Foton-${MODELS[model].n}-${body==='caja'?'caja-seca':body}.jpg`;
+$('dl').onclick=async()=>{ $('dl').disabled=true; try{ const bl=await snapshot(); const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=fname(); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);} finally{$('dl').disabled=false;} };
+if(navigator.canShare&&navigator.canShare({files:[new File([''],'x.jpg',{type:'image/jpeg'})]})){ $('share').hidden=false;
+  $('share').onclick=async()=>{ const bl=await snapshot(); try{ await navigator.share({files:[new File([bl],fname(),{type:'image/jpeg'})],title:'Mi Foton '+MODELS[model].n}); }catch(e){} }; }
+
+// ---------- arranque ----------
+activate().then(()=>{ hiTimer(); if(spinning) requestAnimationFrame(spinLoop); });
+setTimeout(()=>{$('hint').style.opacity=0;},6000);
+window.__cfg={get state(){return {model,body,j,view,deco:{color:deco.color,side:!!deco.side.img,rear:!!deco.rear.img}}},setJ,goTo,setView};
 }
 </script>
 </body>
