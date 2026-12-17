@@ -126,6 +126,7 @@ tr:last-child td{border-bottom:0}
   <div class="chips" id="models" style="margin-bottom:20px"></div>
   <h2>Carrocería</h2>
   <div class="chips" id="chips"></div>
+  <div class="chips" id="looks" style="margin-top:10px" hidden></div>
 </section>
 
 <section class="brandkit">
@@ -197,7 +198,7 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<footer class="wrap foot">Vistas de caja seca: renders 3D de referencia hechos con modelos de Foton. S3, S5 y S6 se muestran con la misma cabina y chasis, y S8 y S12 con la misma; largo, distancia entre ejes y proporciones de cada versión pueden variar. Vista de redilas: imágenes generadas con IA a partir del modelo a escala. Carrocerías, colores, logos y acabados son una simulación de referencia.</footer>
+<footer class="wrap foot">Vistas de caja seca: renders 3D de referencia hechos con modelos de Foton. En la vista 3D, S3, S5 y S6 se muestran con la misma cabina y chasis, y S8 y S12 con la misma; largo, distancia entre ejes y proporciones de cada versión pueden variar. Vista de redilas: imágenes generadas con IA a partir del modelo a escala. Carrocerías, colores, logos y acabados son una simulación de referencia.</footer>
 
 <script>
 {
@@ -214,8 +215,10 @@ const BODIES=[{id:'caja',name:'Caja seca',txt:'con caja seca de referencia'},{id
 const COLORS=[[null,'Original'],['#ffffff','Blanco'],['#002870','Azul Foton'],['#185fa5','Azul'],['#c8102e','Rojo'],['#f2b705','Amarillo'],['#1e7b3c','Verde'],['#e86a10','Naranja'],['#1b1d21','Negro']];
 
 const cv=$('cv'), stage=$('stage');
-let model='s3', body='caja', j=0, spinning=true, view={x:.5,y:.5,z:1}, busy=false;
+let look='foto', model='s3', body='caja', j=0, spinning=true, view={x:.5,y:.5,z:1}, busy=false;
 const deco={color:null, side:{img:null,size:.6,x:.5,y:.55,fill:false}, rear:{img:null,size:.5,y:.58,fill:false}};
+const hasPhoto=()=>(model==='s3'||model==='s5')&&body==='caja';
+const useAI=()=>body==='redilas'||(hasPhoto()&&look==='foto');
 const decoOn=()=>!!(deco.color||deco.side.img||deco.rear.img);
 
 // ---------- datos por base 3D ----------
@@ -257,10 +260,10 @@ function prefetchMaps(b){ const S=B(b); const order=[...Array(NJ).keys()].sort((
   pool(order.map(i=>()=>{ if(S.mapBlob.lo.has(i)) return Promise.resolve(); const p=fetch(`m/${b}/maplo/${pad(i)}.webp`).then(r=>r.blob()); S.mapBlob.lo.set(i,p); return p.catch(()=>{}); }),4); }
 
 // ---------- redilas (imágenes IA del S3: 192 cuadros en hojas) ----------
-const AI={N:192,PER:24,COLS:6,sheets:[],hd:[]};
+const AI={N:192,PER:24,COLS:6,S:{caja:[],redilas:[]},H:{caja:[],redilas:[]}};
 const aiF=()=>Math.round(j*AI.N/NJ)%AI.N;
-function aiSheet(s){ if(!AI.sheets[s]) AI.sheets[s]=img(`img/redilas_${s}.webp`).then(im=>{AI.sheets[s]=im;req();return im;}); return AI.sheets[s]; }
-function aiHd(s){ if(!AI.hd[s]) AI.hd[s]=img(`hd/redilas_${pad(s)}.webp`).then(im=>{AI.hd[s]=im;req();return im;}); return AI.hd[s]; }
+function aiSheet(s){ const A=AI.S[body]; const bd=body; if(!A[s]) A[s]=img(`img/${bd}_${s}.webp`).then(im=>{A[s]=im;req();return im;}); return A[s]; }
+function aiHd(s){ const A=AI.H[body]; const bd=body; if(!A[s]) A[s]=img(`hd/${bd}_${pad(s)}.webp`).then(im=>{A[s]=im;req();return im;}); return A[s]; }
 async function loadAI(progress){ let d=0; const order=[...Array(8).keys()].sort((a,b)=>Math.abs(a-Math.floor(aiF()/24))-Math.abs(b-Math.floor(aiF()/24)));
   await pool(order.map(s=>()=>Promise.resolve(aiSheet(s)).then(()=>{d++;progress&&progress(d/8);})),4); }
 const oc=document.createElement('canvas'), ox=oc.getContext('2d');
@@ -335,12 +338,12 @@ function req(){ if(!pending){pending=true;requestAnimationFrame(()=>{pending=fal
 const idle=()=>!spinning&&!dragging;
 function wantHi(){ return view.z>1.01 || idle(); }
 function source(){
-  if(body==='redilas'){
-    const f=aiF(); const hs=Math.floor(f/4); let hd=wantHi()?AI.hd[hs]:null;
+  if(useAI()){
+    const f=aiF(); const hs=Math.floor(f/4); let hd=wantHi()?AI.H[body][hs]:null;
     if(wantHi()&&!hd) aiHd(hs);
-    if(hd instanceof Image){ const k=f%4; oc.width=1920;oc.height=1080; ox.drawImage(hd,(k%2)*1920,Math.floor(k/2)*1080,1920,1080,0,0,1920,1080); return {src:oc,key:'rh'+f}; }
-    const s=Math.floor(f/AI.PER), sh=AI.sheets[s]; if(!(sh instanceof Image)){aiSheet(s);return null;}
-    const k=f%AI.PER; oc.width=960;oc.height=540; ox.drawImage(sh,(k%AI.COLS)*960,Math.floor(k/AI.COLS)*540,960,540,0,0,960,540); return {src:oc,key:'rl'+f};
+    if(hd instanceof Image){ const k=f%4; oc.width=1920;oc.height=1080; ox.drawImage(hd,(k%2)*1920,Math.floor(k/2)*1080,1920,1080,0,0,1920,1080); return {src:oc,key:body+'rh'+f}; }
+    const s=Math.floor(f/AI.PER), sh=AI.S[body][s]; if(!(sh instanceof Image)){aiSheet(s);return null;}
+    const k=f%AI.PER; oc.width=960;oc.height=540; ox.drawImage(sh,(k%AI.COLS)*960,Math.floor(k/AI.COLS)*540,960,540,0,0,960,540); return {src:oc,key:body+'rl'+f};
   }
   const b=baseOf(model), S=B(b);
   if(wantHi()){ const h=S.hi.get(j); if(h instanceof Image) return {src:h,key:b+'h'+j,hi:true}; if(!h) hiFrame(b,j); }
@@ -350,9 +353,9 @@ function render(){
   const s=source(); if(!s) return;
   const b=baseOf(model), S=B(b), m=MODELS[model];
   let pr=null,pim=null;
-  if(body==='caja'&&m.patch&&S.info){ pr=(S.info.patches[m.patch]||{})[pad(j)]; if(pr){ pim=S.patch[m.patch]&&S.patch[m.patch][pad(j)]; if(!pim) return; } }
+  if(!useAI()&&body==='caja'&&m.patch&&S.info){ pr=(S.info.patches[m.patch]||{})[pad(j)]; if(pr){ pim=S.patch[m.patch]&&S.patch[m.patch][pad(j)]; if(!pim) return; } }
   let map=null;
-  if(gl&&body==='caja'&&decoOn()){
+  if(gl&&!useAI()&&body==='caja'&&decoOn()){
     const key=(s.hi?'h':'l')+j, bm=S.mapBmp.get(key);
     if(!(bm instanceof ImageBitmap)){ if(!bm) mapFrame(b,j,s.hi); return; }
     map=bm; S.mapBmp.delete(key); S.mapBmp.set(key,bm);
@@ -434,23 +437,26 @@ function renderChips(){
   $('models').innerHTML=Object.entries(MODELS).map(([id,m])=>`<button class="chip" type="button" data-id="${id}" aria-pressed="${id===model}">${m.n}</button>`).join('');
   $('chips').innerHTML=BODIES.map(b=>{const ok=!b.off&&(!b.only||b.only.includes(model));return `<button class="chip" type="button" data-id="${b.id}" ${ok?'':'disabled'} aria-pressed="${b.id===body}">${b.name}${ok?'':` <small>${b.off?'Próximamente':'Solo S3 y S5'}</small>`}</button>`}).join('');
   $('kitOff').hidden=!gl?false:body==='caja';
+  const lk=$('looks'); lk.hidden=!hasPhoto();
+  lk.innerHTML=[['foto','Foto realista'],['3d','3D con tu logo']].map(([id,n])=>`<button class="chip" type="button" data-look="${id}" aria-pressed="${id===look}">${n}</button>`).join('')+(model==='s5'&&look==='foto'?'<small style="align-self:center;color:#5b6573">Foto de referencia del S3</small>':'');
 }
 let loadTok=0;
 async function activate(){
   const tok=++loadTok; renderChips(); summary();
   const done=()=>{ if(tok===loadTok) $('load').style.display='none'; };
   const prog=f=>{ if(tok!==loadTok) return; $('bar').style.width=(f*100)+'%'; if(f>=1) done(); };
-  if(body==='redilas'){ const ready=AI.sheets.filter(x=>x instanceof Image).length===8; if(!ready){$('load').style.display='';prog(0);} await loadAI(prog); done(); req(); return; }
+  if(useAI()){ const ready=AI.S[body].filter(x=>x instanceof Image).length===8; if(!ready){$('load').style.display='';prog(0);} await loadAI(prog); done(); req(); return; }
   const b=baseOf(model), S=B(b), pv=MODELS[model].patch;
   const ready=S.info&&S.lo.every(Boolean)&&(!pv||(S.patch[pv]&&Object.keys(S.info.patches[pv]||{}).every(k=>S.patch[pv][k])));
   if(!ready){ $('load').style.display=''; prog(0); }
   await loadBase(b,prog); done(); compose(); if(decoOn()) prefetchMaps(b); req();
 }
 function pickBody(id){ body=id; activate(); }
+$('looks').addEventListener('click',e=>{const c=e.target.closest('[data-look]'); if(!c||c.dataset.look===look) return; look=c.dataset.look; activate();});
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c||c.disabled) return; pickBody(c.dataset.id);});
 $('models').addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c) return; model=c.dataset.id; const bd=BODIES.find(x=>x.id===body); if(bd.only&&!bd.only.includes(model)) body='caja'; activate();});
 function summary(){
-  const b=BODIES.find(x=>x.id===body), m=MODELS[model], br=body==='caja'&&decoOn();
+  const b=BODIES.find(x=>x.id===body), m=MODELS[model], br=body==='caja'&&!useAI()&&decoOn();
   $('badge').textContent=m.n+' · '+b.name; $('sumBody').textContent=m.n+' · '+b.name;
   $('sumTxt').textContent=`Aumark ${m.n} ${m.v} ${b.txt}${br?', con tu logo o color en la caja':''}. Las medidas finales dependen del carrocero.`;
   $('specT').textContent='Ficha técnica '+m.n+' '+m.v; $('quoteT').textContent='Cotiza tu '+m.n;
@@ -468,7 +474,7 @@ $('colors').innerHTML=COLORS.map(([c,n],i)=>`<button type="button" data-c="${c||
 function setColor(c){ deco.color=c||null; document.querySelectorAll('#colors button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.c||null)===deco.color))); changed(); }
 $('colors').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setColor(b.dataset.c);});
 $('cPick').addEventListener('input',e=>setColor(e.target.value));
-function changed(){ if(body!=='caja'&&decoOn()) pickBody('caja'); compose(); summary(); if(decoOn()){ prefetchMaps(baseOf(model)); if(spinning) stopSpin(); } }
+function changed(){ if(decoOn()&&hasPhoto()&&look==='foto'){ look='3d'; activate(); } else if(body!=='caja'&&decoOn()) pickBody('caja'); compose(); summary(); if(decoOn()){ prefetchMaps(baseOf(model)); if(spinning) stopSpin(); } }
 function readImg(file){ return new Promise(r=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>r(im); im.onerror=()=>{alert('No pude leer esa imagen. Prueba con PNG o JPG.');r(null);}; im.src=u; }); }
 function bindFace(k,ids){
   const d=deco[k];
@@ -489,7 +495,7 @@ $('sameRear').onclick=()=>{ deco.rear.set(deco.side.img); goTo(45); showStage();
 async function snapshot(){
   if(!gl) return new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
   stopSpin(); const b=baseOf(model);
-  if(body==='caja'){ await hiFrame(b,j); if(decoOn()){ const S=B(b),k='h'+j; if(!(S.mapBmp.get(k) instanceof ImageBitmap)) await mapFrame(b,j,true); } } else { await aiHd(Math.floor(aiF()/4)); }
+  if(!useAI()&&body==='caja'){ await hiFrame(b,j); if(decoOn()){ const S=B(b),k='h'+j; if(!(S.mapBmp.get(k) instanceof ImageBitmap)) await mapFrame(b,j,true); } } else { await aiHd(Math.floor(aiF()/4)); }
   noResize=true; cv.width=1920; cv.height=1080; render();
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93)); noResize=false; req(); return blob;
 }
