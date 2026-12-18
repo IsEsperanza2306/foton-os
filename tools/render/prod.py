@@ -45,10 +45,26 @@ def parse():
     ap.add_argument('--no-map', action='store_true')
     ap.add_argument('--no-patches', action='store_true')
     ap.add_argument('--no-denoise', action='store_true')
+    ap.add_argument('--patches-only', action='store_true', help='sólo parches de placa (sin beauty ni mapa)')
     ap.add_argument('--pack', default=None, help='carpeta destino para pack.py (lo/hi/map/maplo/p/info.json)')
     ap.add_argument('--fill-missing', action='store_true', help='(pack, sólo pruebas) rellena vistas faltantes')
     ap.add_argument('--save-scene', default=None, help='guarda el .blend ya montado (escenario+cámara) para revisar')
     return ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else None)
+
+
+def save_meta(raw, a, res, mres, meta_in, rp, patches):
+    """Escribe meta.json mezclando los parches nuevos con los ya guardados (se llama tras cada vista,
+    así una corrida interrumpida no pierde los rectángulos de placa)."""
+    mp = os.path.join(raw, 'meta.json')
+    old = json.load(open(mp)) if os.path.exists(mp) else {}
+    old_p = old.get('patches', {})
+    for m, d in patches.items():
+        old_p.setdefault(m, {}).update(d)
+    meta = dict(base=a.base, res=list(res), map_res=list(mres), box=meta_in['box'], rig=rp, env=a.env,
+                samples=a.samples, threads=a.threads, patches=old_p, blend=os.path.abspath(a.blend),
+                spec_mm=meta_in.get('spec_mm'))
+    json.dump(meta, open(mp + '.tmp', 'w'), indent=1)
+    os.replace(mp + '.tmp', mp)
 
 
 def wh(s):
@@ -95,14 +111,18 @@ def main():
 
     timing = {'load_s': round(t_load, 1), 'beauty_s': {}, 'patch_s': {}, 'map_s': {}}
     patches = {m: {} for m in pl['patches']}
-    if not a.no_beauty:
+    if a.patches_only:
+        a.no_map = True
+    if not a.no_beauty or a.patches_only:
         for j in views:
             rig.place_camera(scene, j, rp, cam)
+            bpy.context.view_layer.update()   # matrix_world de la cámara al día (plate_rect sin render previo)
             C.out_png(scene, '')
-            t = time.time()
-            C.render_still(scene, os.path.join(raw, 'beauty', f'{j:02d}.png'))
-            timing['beauty_s'][j] = round(time.time() - t, 1)
-            C.log(f'beauty {j:02d} {timing["beauty_s"][j]} s')
+            if not a.patches_only:
+                t = time.time()
+                C.render_still(scene, os.path.join(raw, 'beauty', f'{j:02d}.png'))
+                timing['beauty_s'][j] = round(time.time() - t, 1)
+                C.log(f'beauty {j:02d} {timing["beauty_s"][j]} s')
             if has_plate and not a.no_patches:
                 rect = plates.plate_rect(scene, cam, res[0], res[1], margin=max(6, round(20 * res[0] / 1920)))
                 if rect:
@@ -113,6 +133,7 @@ def main():
                         patches[m][f'{j:02d}'] = rect
                     plates.set_plate(pl['base'], tmp)
                     timing['patch_s'][j] = round(time.time() - t, 1)
+            save_meta(raw, a, res, mres, meta_in, rp, patches)
     if not a.no_map:
         mapgen.enter_map_mode(scene, mres)
         for j in views:
@@ -124,15 +145,7 @@ def main():
         for j in views:   # decodificar al final (ver render_map_exr)
             mapgen.exr_to_png(os.path.join(tmp, f'map_{j:02d}.exr'), os.path.join(raw, 'map', f'{j:02d}.png'))
 
-    mp = os.path.join(raw, 'meta.json')
-    old = json.load(open(mp)) if os.path.exists(mp) else {}
-    old_p = old.get('patches', {})
-    for m, d in patches.items():
-        old_p.setdefault(m, {}).update(d)
-    meta = dict(base=a.base, res=list(res), map_res=list(mres), box=meta_in['box'], rig=rp, env=a.env,
-                samples=a.samples, threads=a.threads, patches=old_p, blend=os.path.abspath(a.blend),
-                spec_mm=meta_in.get('spec_mm'))
-    json.dump(meta, open(mp, 'w'), indent=1)
+    save_meta(raw, a, res, mres, meta_in, rp, patches)
     timing['total_s'] = round(time.time() - t0, 1)
     json.dump(timing, open(os.path.join(raw, f'timing_{int(t0)}.json'), 'w'), indent=1)
     C.log('listo en', timing['total_s'], 's')

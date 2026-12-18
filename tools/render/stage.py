@@ -124,6 +124,22 @@ def build_studio(scene, cy=0.0, L=8.0, wall_r=26.0):
     return coll
 
 
+def link_receivers(scene, coll):
+    """Luces del showroom con light linking (p. ej. el anillo de softboxes): su colección receptora
+    viene vacía en el .blend del escenario; se le enlazan los objetos del camión para que esas luces
+    iluminen sólo al vehículo y no el piso ni los muros."""
+    rcs = {o.light_linking.receiver_collection for o in coll.all_objects
+           if o.type == 'LIGHT' and o.light_linking.receiver_collection}
+    if not rcs:
+        return
+    veh = [o for o in scene.objects if o.name not in coll.all_objects and o.type in ('MESH', 'CURVE', 'FONT')]
+    for rc in rcs:
+        for o in veh:
+            if o.name not in rc.objects:
+                rc.objects.link(o)
+    C.log(f'light linking: {len(veh)} objetos del camión en {[r.name for r in rcs]}')
+
+
 def load_showroom(scene, spec):
     """spec = 'ruta.blend' | 'ruta.blend/Variante' | 'ruta.blend:Variante'."""
     variant = None
@@ -149,6 +165,7 @@ def load_showroom(scene, spec):
             ch.hide_render = not on
         if not found:
             raise SystemExit(f'Variante "{variant}" no existe en Showroom: {[c.name for c in coll.children]}')
+    link_receivers(scene, coll)
     w = bpy.data.worlds.get('Showroom')
     if w:
         scene.world = w
