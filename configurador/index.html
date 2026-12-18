@@ -17,7 +17,7 @@
 <meta name="claude:search" content="Configurador 360 de camiones Foton Aumark S3, S5, S6, S8 y S12 en estudio. El cliente gira la unidad, hace zoom, cambia de modelo y carrocería, y sube su logo o color para verlo aplicado en los costados y puertas de la caja seca. Ficha técnica, comparador y cotización por WhatsApp.">
 <link rel="icon" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
-<link rel="preload" as="image" href="m/b6/lo/00.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/caja_0.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
@@ -78,6 +78,9 @@ svg{display:block;flex:none}
 .ov{position:absolute;z-index:2}
 .glass{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:#1D1D1F;box-shadow:0 4px 16px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.6)}
 .badge{top:14px;left:14px;border-radius:12px;padding:8px 12px 8px 11px;display:flex;align-items:center;gap:10px;pointer-events:none}
+.looks{top:14px;left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:999px}
+.looks button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:600 13px/1.2 var(--f);cursor:pointer;color:#3A3A3C;white-space:nowrap}
+.looks button[aria-pressed=true]{background:var(--navy);color:#fff}
 .badge img{height:22px;width:auto;display:block}
 .badge span{font:600 12px/1.1 var(--f);color:#5F5F64;padding-left:10px;border-left:1px solid rgba(0,0,0,.12);white-space:nowrap}
 .vh h2{display:flex;align-items:center;gap:14px}
@@ -273,6 +276,8 @@ details[open] summary .t1,details:not([open]) summary .t2{display:none}
   .foot{padding:0 12px 20px}
   .badge{top:10px;left:10px;padding:6px 9px;gap:7px;border-radius:10px}
   .badge img{height:15px}.badge span{font-size:11px;padding-left:7px}
+  .looks{top:56px;left:10px;transform:none}
+  .looks button{padding:6px 11px;font-size:12px}
   .zoom{top:auto;bottom:10px;right:10px;flex-direction:row}.zoom button{width:38px;height:38px}
   .zoom button+button{border-top:0;border-left:1px solid rgba(0,0,0,.08)}
   .zoom #zreset{display:none}
@@ -323,6 +328,7 @@ details[open] summary .t1,details:not([open]) summary .t2{display:none}
     <div class="stage" id="stage" tabindex="0" aria-label="Vista 360 del Foton. Arrastra o usa las flechas para girar; más y menos para acercar.">
       <canvas id="cv" width="1920" height="1080"></canvas>
       <div class="ov badge glass" id="badge"><img id="badgeImg" src="ui/badges/s3.png" alt="Aumark S3" width="361" height="156"><span id="badgeTxt">Caja seca</span></div>
+      <div class="ov looks glass" id="looks" role="group" aria-label="Tipo de vista" hidden></div>
       <div class="ov meas" id="meas" aria-hidden="true"></div>
       <div class="ov zoom glass">
         <button type="button" id="zin" aria-label="Acercar" title="Acercar"><svg class="ico"><use href="#i-plus"/></svg></button>
@@ -431,7 +437,7 @@ details[open] summary .t1,details:not([open]) summary .t2{display:none}
 
 <footer class="foot">
   <p>Datos de ficha técnica Foton México. Precio, disponibilidad y medidas finales de la carrocería se confirman al cotizar.</p>
-  <p>Caja seca: renders 3D de referencia hechos con modelos de Foton. S3, S5 y S6 se muestran con la misma cabina y chasis, igual que S8 y S12; las medidas que indicamos (en mm) son las oficiales de cada versión, aunque el render sea compartido. La caja indicada es la recomendada por Foton. Redilas (S3 y S5): imágenes de referencia generadas con IA a partir del modelo a escala. Carrocerías, colores, logos y acabados son una simulación de referencia.</p>
+  <p>S3 y S5 en caja seca y redilas: imágenes de referencia generadas con IA a partir del modelo a escala; con «Con tu marca» ves el render 3D de referencia hecho con modelos de Foton, donde S3, S5 y S6 comparten cabina y chasis, igual que S8 y S12. Las medidas (en mm) son las oficiales de cada versión, aunque el render sea compartido. La caja indicada es la recomendada por Foton. Carrocerías, colores, logos y acabados son una simulación de referencia.</p>
 </footer>
 
 <div class="bar" role="region" aria-label="Tu configuración"><div class="in">
@@ -456,10 +462,11 @@ const BODIES=[{id:'caja',name:'Caja seca',txt:'con caja seca de referencia'},{id
 const COLORS=[[null,'Original'],['#ffffff','Blanco'],['#002870','Azul Foton'],['#185fa5','Azul'],['#c8102e','Rojo'],['#f2b705','Amarillo'],['#1e7b3c','Verde'],['#e86a10','Naranja'],['#1b1d21','Negro']];
 
 const cv=$('cv'), stage=$('stage');
-let model='s3', body='caja', j=0, spinning=true, view={x:.5,y:.5,z:1}, busy=false;
+let look='foto', model='s3', body='caja', j=0, spinning=true, view={x:.5,y:.5,z:1}, busy=false;
 const deco={color:null, side:{img:null,size:.6,x:.5,y:.55,fill:false}, rear:{img:null,size:.5,y:.58,fill:false}};
 // Caja seca: siempre el render 3D. Redilas (solo S3/S5): imágenes IA de referencia.
-const useAI=()=>body==='redilas';
+const hasPhoto=()=>(model==='s3'||model==='s5')&&body==='caja';
+const useAI=()=>body==='redilas'||(hasPhoto()&&look==='foto');
 const decoOn=()=>!!(deco.color||deco.side.img||deco.rear.img);
 
 // ---------- datos por base 3D ----------
@@ -501,7 +508,7 @@ function prefetchMaps(b){ const S=B(b); const order=[...Array(NJ).keys()].sort((
   pool(order.map(i=>()=>{ if(S.mapBlob.lo.has(i)) return Promise.resolve(); const p=fetch(`m/${b}/maplo/${pad(i)}.webp`).then(r=>r.blob()); S.mapBlob.lo.set(i,p); return p.catch(()=>{}); }),4); }
 
 // ---------- redilas (imágenes IA del S3: 192 cuadros en hojas) ----------
-const AI={N:192,PER:24,COLS:6,S:{redilas:[]},H:{redilas:[]}};
+const AI={N:192,PER:24,COLS:6,S:{caja:[],redilas:[]},H:{caja:[],redilas:[]}};
 const aiF=()=>Math.round(j*AI.N/NJ)%AI.N;
 function aiSheet(s){ const A=AI.S[body]; const bd=body; if(!A[s]) A[s]=img(`img/${bd}_${s}.webp`).then(im=>{A[s]=im;req();return im;}); return A[s]; }
 function aiHd(s){ const A=AI.H[body]; const bd=body; if(!A[s]) A[s]=img(`hd/${bd}_${pad(s)}.webp`).then(im=>{A[s]=im;req();return im;}); return A[s]; }
@@ -654,7 +661,7 @@ stage.addEventListener('dblclick',e=>{ const [sx,sy]=rel(e); if(view.z>1.01) set
 // ---------- arrastre, pellizco e inercia ----------
 const pts=new Map(); let dragging=false,lastX=0,lastY=0,vel=0,acc=0,lastT=0,raf=0,pinch=null;
 const PX=7;
-stage.addEventListener('pointerdown',e=>{ if(e.target.closest('.zoom,.ov.load')) return; pts.set(e.pointerId,e); stage.setPointerCapture(e.pointerId); $('hint').style.opacity=0;
+stage.addEventListener('pointerdown',e=>{ if(e.target.closest('.zoom,.looks,.ov.load')) return; pts.set(e.pointerId,e); stage.setPointerCapture(e.pointerId); $('hint').style.opacity=0;
   if(pts.size===2){ const [a,b]=[...pts.values()]; const [sx,sy]=rel({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2});
     pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:view.z,a:toImg(sx,sy)}; stopSpin(); return; }
   dragging=true; lastX=e.clientX; lastY=e.clientY; lastT=performance.now(); vel=0; cancelAnimationFrame(raf); stopSpin(); stage.classList.add('drag'); });
@@ -737,7 +744,7 @@ function drawMeas(){
     x=Math.min(W-hw-4,Math.max(hw+4,x)); const y=Math.min(H-hh-4,Math.max(hh+4,t.y));
     el.style.left=x+'px'; el.style.top=y+'px'; });
 }
-function measOn(){ if(body!=='caja') pickBody('caja'); meas=true; measShown=false; mBtn.setAttribute('aria-pressed','true'); stage.classList.add('measuring'); $('hint').style.opacity=0;
+function measOn(){ if(body!=='caja') pickBody('caja'); if(hasPhoto()&&look==='foto'){ look='3d'; activate(); toast('Las medidas se muestran sobre la vista 3D.'); } meas=true; measShown=false; mBtn.setAttribute('aria-pressed','true'); stage.classList.add('measuring'); $('hint').style.opacity=0;
   track('medidas',{model}); goTo(MJ); showStage(); }
 function measOff(){ if(!meas) return; meas=false; measShown=false; measKey=''; mBtn.setAttribute('aria-pressed','false'); stage.classList.remove('measuring'); mEl.classList.remove('on'); }
 function measTick(){ if(!meas) return;
@@ -756,6 +763,8 @@ function renderChips(){
   $('models').innerHTML=Object.entries(MODELS).map(([id,m])=>`<button class="mod" type="button" data-id="${id}" aria-pressed="${id===model}"><b><img src="ui/badges/${id}.png" alt="${m.n}" width="${BW[id]}" height="156"></b><span>${kv(id,/^Peso bruto/)} · ${kv(id,/^Potencia/)}</span><em>Desde ${money(from(id))}</em></button>`).join('');
   $('chips').innerHTML=BODIES.filter(b=>!b.off).map(b=>{const ok=!b.only||b.only.includes(model);return `<button class="bod" type="button" data-id="${b.id}" ${ok?'':'disabled'} aria-pressed="${b.id===body}">${b.name}${ok?'':' <small>Solo S3 y S5</small>'}</button>`}).join('');
   $('kitOff').hidden=!gl?false:body==='caja';
+  const lk=$('looks'); lk.hidden=!hasPhoto();
+  lk.innerHTML=[['foto','Foto'],['3d','Con tu marca']].map(([id,n])=>`<button type="button" data-look="${id}" aria-pressed="${id===look}">${n}</button>`).join('');
   renderCmp();
 }
 const mmTxt=n=>n.toLocaleString('es-MX')+' mm';
@@ -782,12 +791,14 @@ async function activate(){
 }
 function pickBody(id){ body=id; activate(); }
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.bod'); if(!c||c.disabled) return; track('carroceria',{body:c.dataset.id}); pickBody(c.dataset.id);});
+$('looks').addEventListener('click',e=>{const c=e.target.closest('[data-look]'); if(!c||c.dataset.look===look) return; look=c.dataset.look; track('vista',{look}); activate();});
 function pickModel(id){ if(!MODELS[id]||id===model) return; model=id; const bd=BODIES.find(x=>x.id===body); if(bd.only&&!bd.only.includes(model)) body='caja'; track('modelo',{model}); activate(); }
 $('models').addEventListener('click',e=>{const c=e.target.closest('.mod'); if(c) pickModel(c.dataset.id);});
-const pageURL=()=>location.origin+location.pathname+'?'+new URLSearchParams(Object.assign({m:model,c:body},deco.color?{col:deco.color.slice(1)}:{})).toString();
+const pageURL=()=>location.origin+location.pathname+'?'+new URLSearchParams(Object.assign({m:model,c:body},look==='3d'&&hasPhoto()?{v:'3d'}:{},deco.color?{col:deco.color.slice(1)}:{})).toString();
 function summary(){
   const b=BODIES.find(x=>x.id===body), m=MODELS[model], br=body==='caja'&&!useAI()&&decoOn();
-  $('badgeImg').src=`ui/badges/${model}.png`; $('badgeImg').alt='Aumark '+m.n; $('badgeTxt').textContent=b.name;
+  const s5ref=model==='s5'&&useAI()&&body==='caja';
+  $('badgeImg').src=`ui/badges/${model}.png`; $('badgeImg').alt='Aumark '+m.n; $('badgeTxt').textContent=b.name+(model==='s5'&&useAI()&&body==='caja'?' · foto de referencia S3':'');
   $('sumBody').innerHTML=`<span class="hm">Foton </span>${m.n} · ${b.name}`;
   const extra=[]; if(body==='caja'&&deco.color) extra.push('Caja '+colorName().toLowerCase()); if(body==='caja'&&(deco.side.img||deco.rear.img)) extra.push('con tu logo');
   $('sumTxt').textContent=`Aumark ${m.n} ${m.v}`+(extra.length?' · '+extra.join(' '):' · '+kv(model,/^Potencia/));
@@ -852,7 +863,7 @@ const colorName=()=>{ if(!deco.color) return 'Original'; const f=COLORS.find(([c
 function setColor(c,quiet){ deco.color=c||null; document.querySelectorAll('#colors button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.c||null)===deco.color))); $('cName').textContent=colorName(); if(!quiet) track('color',{color:deco.color}); changed(); }
 $('colors').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setColor(b.dataset.c);});
 $('cPick').addEventListener('input',e=>setColor(e.target.value,true)); $('cPick').addEventListener('change',e=>track('color',{color:e.target.value}));
-function changed(){ if(body!=='caja'&&decoOn()){ pickBody('caja'); toast('Tu marca se aplica en caja seca: cambiamos la carrocería.'); } compose(); summary(); if(decoOn()){ prefetchMaps(baseOf(model)); if(spinning) stopSpin(); } }
+function changed(){ if(decoOn()&&hasPhoto()&&look==='foto'){ look='3d'; activate(); toast('Cambiamos a la vista 3D para mostrar tu marca en la caja.'); } else if(body!=='caja'&&decoOn()){ pickBody('caja'); toast('Tu marca se aplica en caja seca: cambiamos la carrocería.'); } compose(); summary(); if(decoOn()){ prefetchMaps(baseOf(model)); if(spinning) stopSpin(); } }
 function readImg(file){ return new Promise(r=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>r(im); im.onerror=()=>{toast('No pudimos leer esa imagen. Prueba con un PNG o JPG.',4500);r(null);}; im.src=u; }); }
 function bindFace(k,ids){
   const d=deco[k];
@@ -892,6 +903,7 @@ if(navigator.canShare&&navigator.canShare({files:[new File([''],'x.jpg',{type:'i
 fitStage(); if(coarse) $('hint').textContent='Desliza para girar';
 { const q=new URLSearchParams(location.search);
   if(MODELS[q.get('m')]) model=q.get('m');
+  if(q.get('v')==='3d') look='3d';
   const qc=q.get('c'); const bd=BODIES.find(x=>x.id===qc&&!x.off&&(!x.only||x.only.includes(model))); if(bd) body=bd.id;
   const col=q.get('col'); if(col&&/^[0-9a-f]{6}$/i.test(col)) setColor('#'+col.toLowerCase(),true); }
 activate().then(()=>{ hiTimer(); if(spinning) requestAnimationFrame(spinLoop); });
