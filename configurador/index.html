@@ -19,12 +19,13 @@
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preload" as="image" href="img/caja_0.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* Sistema visual compartido con Foton OS: Inter + Archivo, azul marino #001A4D, acento #1363D6. */
 :root{color-scheme:light;
-  --bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--sec:#6E6E73;--ter:#86868B;--sep:rgba(0,0,0,.09);--fill:rgba(118,118,128,.12);
-  --navy:#001A4D;--deep:#000E2B;--accent:#1363D6;--accentBg:rgba(19,99,214,.09);--wa:#1FA855;--stage:#DCDEE1;
+  --bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--sec:#5F5F64;--ter:#6E6E73;--sep:rgba(0,0,0,.09);--fill:rgba(118,118,128,.12);
+  --navy:#001A4D;--deep:#000E2B;--accent:#1363D6;--accentBg:rgba(19,99,214,.09);--wa:#128C4A;--stage:#DCDEE1;
   --shadow:0 1px 1px rgba(0,0,0,.02),0 6px 24px rgba(0,0,0,.06);
   --f:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--fd:"Archivo","Inter",system-ui,sans-serif;
   --r:14px;--hdr:60px;--bar:72px}
@@ -262,7 +263,7 @@ details[open] summary .t1,details:not([open]) summary .t2{display:none}
 </svg>
 
 <header class="top"><div class="in">
-  <a class="brand" href="./" aria-label="Foton, configurador"><img src="ui/logo-blanco.png" alt="Foton" width="94" height="30"><span>Configurador Aumark</span></a>
+  <a class="brand" href="./"><img src="ui/logo-blanco.png" alt="Foton" width="94" height="30"><span>Configurador Aumark</span></a>
   <nav>
     <a href="#ficha">Ficha técnica</a>
     <a href="#comparar">Comparar modelos</a>
@@ -458,8 +459,8 @@ const AI={N:192,PER:24,COLS:6,S:{caja:[],redilas:[]},H:{caja:[],redilas:[]}};
 const aiF=()=>Math.round(j*AI.N/NJ)%AI.N;
 function aiSheet(s){ const A=AI.S[body]; const bd=body; if(!A[s]) A[s]=img(`img/${bd}_${s}.webp`).then(im=>{A[s]=im;req();return im;}); return A[s]; }
 function aiHd(s){ const A=AI.H[body]; const bd=body; if(!A[s]) A[s]=img(`hd/${bd}_${pad(s)}.webp`).then(im=>{A[s]=im;req();return im;}); return A[s]; }
-async function loadAI(progress){ let d=0; const s0=Math.floor(aiF()/24); Promise.resolve(aiSheet(s0)).then(()=>progress&&progress(Math.max(d/8,.15))); const order=[...Array(8).keys()].sort((a,b)=>Math.abs(a-Math.floor(aiF()/24))-Math.abs(b-Math.floor(aiF()/24)));
-  await pool(order.map(s=>()=>Promise.resolve(aiSheet(s)).then(()=>{d++;progress&&progress(d/8);})),4); }
+async function loadAI(progress){ let d=0; const s0=Math.floor(aiF()/24); await aiSheet(s0); progress&&progress(.15); const order=[...Array(8).keys()].sort((a,b)=>Math.abs(a-Math.floor(aiF()/24))-Math.abs(b-Math.floor(aiF()/24)));
+  await pool(order.map(s=>()=>Promise.resolve(aiSheet(s)).then(()=>{d++;progress&&progress(Math.max(.15,d/8));})),2); }
 const oc=document.createElement('canvas'), ox=oc.getContext('2d');
 
 // ---------- WebGL ----------
@@ -662,7 +663,7 @@ let loadTok=0, firstDone=false;
 async function activate(){
   const tok=++loadTok; renderChips(); summary();
   const done=()=>{ if(tok===loadTok) $('load').style.display='none'; };
-  const prog=f=>{ if(tok!==loadTok) return; $('bar').style.width=(f*100)+'%'; if(f>=1||(firstDone&&f>=.15)) done(); };
+  const prog=f=>{ if(tok!==loadTok) return; $('bar').style.width=(f*100)+'%'; if(f>=.15) done(); };
   if(useAI()){ const ready=AI.S[body].filter(x=>x instanceof Image).length===8; if(!ready){$('load').style.display='';prog(0);} await loadAI(prog); done(); firstDone=true; req(); return; }
   const b=baseOf(model), S=B(b), pv=MODELS[model].patch;
   const ready=S.info&&S.lo.every(Boolean)&&(!pv||(S.patch[pv]&&Object.keys(S.info.patches[pv]||{}).every(k=>S.patch[pv][k])));
