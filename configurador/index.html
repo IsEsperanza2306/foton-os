@@ -200,6 +200,7 @@ svg{display:block;flex:none}
 .kpi span{font-size:12px;color:var(--sec)}
 .dimx{margin:14px 0 6px;padding:14px 14px 12px;border-radius:14px;background:linear-gradient(180deg,var(--accentBg),transparent 85%);border:1px solid var(--sep)}
 .dimx svg{width:100%;height:auto;display:block}
+.dimimg{width:100%;height:auto;display:block;border-radius:10px;aspect-ratio:1820/1050;background:var(--fill)}
 .dimx .sb{fill:var(--card);stroke:var(--ter);stroke-width:1.2}
 .dimx .sc{fill:var(--fill);stroke:var(--ter);stroke-width:1.2}
 .dimx .whl{fill:var(--ink);opacity:.82}
@@ -811,7 +812,7 @@ function summary(){
   $('tbl').innerHTML=m.spec.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')+
     '<tr class="grp"><td colspan="2">Medidas</td></tr>'+DIMROWS.map(([k,c])=>`<tr><td>${k}</td><td>${mmTxt(m.dim[c])}</td></tr>`).join('')+
     `<tr><td>Caja recomendada (largo × ancho × alto)</td><td>${[m.dim.A,m.dim.B,m.dim.C].map(n=>n.toLocaleString('es-MX')).join(' × ')} mm</td></tr>`;
-  $('dimx').innerHTML=dimStrip(m.dim);
+  $('dimx').innerHTML=dimStrip(m.dim,model);
   const url=pageURL();
   const msg=`Hola, me interesa cotizar un Foton ${m.n} ${m.v} con ${b.name.toLowerCase()}${body==='caja'&&deco.color?', caja color '+colorName().toLowerCase():''}${br&&(deco.side.img||deco.rear.img)?' y rotulada con mi marca (te comparto la imagen del configurador)':''}. Vi el precio de lista 2027 desde ${money(from(model))}. ¿Me pueden dar cotización y disponibilidad?\n\nMi configuración: ${url}`;
   const wa='https://wa.me/523318657247?text='+encodeURIComponent(msg);
@@ -820,29 +821,10 @@ function summary(){
 }
 ['quote','ctaTop'].forEach(id=>$(id).addEventListener('click',()=>{ track('whatsapp',{model,body,logo:!!(deco.side.img||deco.rear.img)}); if(deco.side.img||deco.rear.img) toast('Descarga la imagen y mándala en el mismo chat de WhatsApp.',5000); }));
 
-// silueta lateral proporcional con cotas para la ficha técnica
-function dimStrip(d){
-  const big=d.OL>8000, R=big?510:390, FL=big?1100:850, Hmm=Math.max(d.OH,FL+d.C), s=Math.min(270/d.OL,104/Hmm);
-  const x0=Math.round((340-d.OL*s)/2)-10, xF=x0+d.OL*s, gy=Math.round(12+Hmm*s), rw=R*s, VH=gy+48;
-  const xRA=x0+d.ROH*s, xFA=xRA+d.WB*s, top=gy-d.OH*s, cabL=(big?1950:1550)*s, xCB=xF-cabL;
-  const bBot=gy-FL*s, bTop=bBot-d.C*s, xBF=xCB-d.BS*s;
-  const f=n=>n.toLocaleString('es-MX'), tv=(x,y)=>`<line class="dl" x1="${x}" y1="${y-3.5}" x2="${x}" y2="${y+3.5}"/>`, th=(x,y)=>`<line class="dl" x1="${x-3.5}" y1="${y}" x2="${x+3.5}" y2="${y}"/>`;
-  return `<svg viewBox="0 0 340 ${VH}" role="img" aria-label="Silueta lateral: largo total ${f(d.OL)} mm, entre ejes ${f(d.WB)} mm, alto de cabina ${f(d.OH)} mm">
-  <line class="sg" x1="10" y1="${gy}" x2="330" y2="${gy}"/>
-  <rect class="sb" x="${x0}" y="${bTop}" width="${xBF-x0}" height="${bBot-bTop}" rx="2"/>
-  <line x1="${x0+4}" y1="${bBot+2}" x2="${xCB+2}" y2="${bBot+2}" style="stroke:var(--ter);stroke-width:2.2"/>
-  <path class="sc" d="M${xCB} ${gy-rw*.7}V${top+3}q0-3 3-3H${xF-cabL*.28}q2.6 0 4 2.2L${xF} ${top+(gy-top)*.38}V${gy-rw*.6}q0 2.5-2.5 2.5H${xCB}z"/>
-  ${[xRA,xFA].map(x=>`<circle class="whl" cx="${x}" cy="${gy-rw}" r="${rw}"/><circle cx="${x}" cy="${gy-rw}" r="${rw*.42}" fill="var(--card)"/>`).join('')}
-  <line class="ex" x1="${xRA}" y1="${gy-rw}" x2="${xRA}" y2="${gy+16}"/><line class="ex" x1="${xFA}" y1="${gy-rw}" x2="${xFA}" y2="${gy+16}"/>
-  <line class="ex" x1="${x0}" y1="${bBot}" x2="${x0}" y2="${gy+35}"/><line class="ex" x1="${xF}" y1="${gy-rw}" x2="${xF}" y2="${gy+35}"/>
-  <line class="dl" x1="${xRA}" y1="${gy+12}" x2="${xFA}" y2="${gy+12}"/>${tv(xRA,gy+12)}${tv(xFA,gy+12)}
-  <text x="${(xRA+xFA)/2}" y="${gy+23}" text-anchor="middle"><tspan class="c">Entre ejes </tspan>${f(d.WB)}</text>
-  <line class="dl" x1="${x0}" y1="${gy+31}" x2="${xF}" y2="${gy+31}"/>${tv(x0,gy+31)}${tv(xF,gy+31)}
-  <text x="${(x0+xF)/2}" y="${gy+43}" text-anchor="middle"><tspan class="c">Largo total </tspan>${f(d.OL)} mm</text>
-  <line class="ex" x1="${xF-cabL*.3}" y1="${top}" x2="${xF+15}" y2="${top}"/>
-  <line class="dl" x1="${xF+11}" y1="${top}" x2="${xF+11}" y2="${gy}"/>${th(xF+11,top)}${th(xF+11,gy)}
-  <text x="${xF+16}" y="${(top+gy)/2+2}"><tspan class="c" x="${xF+16}" dy="-5">Alto</tspan><tspan x="${xF+16}" dy="10">${f(d.OH)}</tspan></text>
-</svg><div class="dimn">
+// captura de la vista lateral con cotas (generada con tools/test/capturas-medidas.mjs) + cifras de la ficha
+function dimStrip(d,id){
+  const f=n=>n.toLocaleString('es-MX');
+  return `<img class="dimimg" src="ui/medidas/${id}.webp" width="1820" height="1050" loading="lazy" decoding="async" alt="Vista lateral del Aumark ${id.toUpperCase()} con cotas: largo total ${f(d.OL)} mm, entre ejes ${f(d.WB)} mm, alto de cabina ${f(d.OH)} mm"><div class="dimn">
   ${[['OL','Largo total'],['OW','Ancho total'],['OH','Alto de cabina'],['WB','Entre ejes']].map(([k,n])=>`<div><b>${f(d[k])}<i>mm</i></b><span>${n}</span></div>`).join('')}</div>`;
 }
 
